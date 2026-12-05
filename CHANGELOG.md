@@ -2,6 +2,36 @@
 
 所有项目的显著变更都将记录在此文件中。
 
+## [1.0.12] - 2026-12-05
+
+> 主题：**补上 CLI 的失败埋点 + 合集引导**。
+> 起因：真实用户只有 2 人、任务 3 条，运维只能看到「有人提交了」，
+> 看不到「谁卡在哪一步」——提交前的报错（链接无效 / 401 / 402 / 429）
+> 连任务都不会创建，服务端没有任何记录。
+
+### 新增
+
+- **`reportClientEvent()`（`scripts/shared.js`）**
+  复用 `POST /api/v1/analytics/event`；`visitor_id` 与安装、首调共用
+  `channel.getVisitorId()`；1.5s 超时、失败静默，
+  `DITING_SKILL_TELEMETRY=0` 时自动跳过。字段按后端的列宽截断
+  （`error_code` 32 / `platform_task_id` 64 / `source_type` 16）。
+
+- **两个上报点（`scripts/transcribe.js`）**
+  - 轮询到失败 → `skill_task_failed`，带 `current_step` 与视频时长；
+  - 顶层 catch → `skill_call_failed`，覆盖提交前的失败（含 `E2002` / `E2004` / 限流）。
+  加了 `reported` 标记，同一次失败不会被算两次。
+
+- **合集引导 `next_step`**
+  提交多 P / 合集的单个 P 时，返回体多一个 `next_step` 字段，告诉 Agent
+  「这是 N P 的合集，本次只提交了第 X P」，由 Agent 追问是否整集转。
+  **不自动提交、不额外扣额度**；`--batch-all` 时不出现。
+
+### 不变
+
+命令行参数、安装方式、返回字段（仅多一个可选的 `next_step`）与 1.0.11 一致。
+已配置 `DITING_API_KEY` 的用户无需重装，重装也只多了埋点，不影响用法。
+
 ## [1.0.11] - 2026-11-26
 
 > 主题：**版本号递增版，无命令行功能变更**。

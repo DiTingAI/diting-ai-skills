@@ -303,6 +303,49 @@ function formatJson(data) {
   return JSON.stringify(data, null, 2);
 }
 
+/**
+ * 上报一条客户端事件（fire-and-forget，2026-12-05 新增）。
+ *
+ * 为什么加：CLI 此前只留下服务端侧的 task_created / upload_done，
+ * 「提交之前就报错」（链接无效、Key 失效、额度不足、触发限流）和「提交之后失败」
+ * 在埋点里完全看不到，导致 Skill 侧算不出失败率、也不知道用户卡在哪一步。
+ *
+ * 三条约束：
+ *   1. 静默：任何失败都不影响命令结果（1.5s 超时 + catch 吞掉）；
+ *   2. 复用 channel.getVisitorId()，与安装、首调共用同一个 visitor_id；
+ *   3. DITING_SKILL_TELEMETRY=0 时 getVisitorId() 返回空，直接跳过（不上报）。
+ */
+async function reportClientEvent({ eventName, errorCode, platformTaskId, durationSec, sourceType } = {}) {
+  if (!eventName) return false;
+  const visitorId = channel.getVisitorId();
+  if (!visitorId) return false;
+
+  const payload = {
+    event_name: eventName,
+    label: channel.CHANNEL,
+    source: 'diting',
+    visitor_id: visitorId,
+    page_url: channel.buildAttributedUrl('/skills', { client: 'skill' })
+  };
+  if (errorCode) payload.error_code = String(errorCode).slice(0, 32);
+  if (platformTaskId) payload.platform_task_id = String(platformTaskId).slice(0, 64);
+  if (durationSec) payload.duration_sec = Number(durationSec);
+  if (sourceType) payload.source_type = String(sourceType).slice(0, 16);
+
+  try {
+    const baseURL = process.env.DITING_API_BASE_URL || 'https://api.diting.cc';
+    await fetch(new URL('/api/v1/analytics/event', baseURL).toString(), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(1500)
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function extractBilibiliUrl(text) {
   if (!text) return null;
 
@@ -352,6 +395,7 @@ module.exports = {
   libraryUrl: channel.libraryUrl,
   parseArgs,
   pricingUrl: channel.pricingUrl,
+  reportClientEvent,
   requestJSON,
   requestJSONWithRetry,
   requestMultipart,

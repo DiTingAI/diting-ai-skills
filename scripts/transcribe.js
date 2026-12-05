@@ -9,6 +9,7 @@ const {
   getConfig,
   libraryUrl,
   parseArgs,
+  reportClientEvent,
   requestJSON,
   requestMultipart,
   videoDocUrl
@@ -416,6 +417,8 @@ async function transcribeBilibili(url, options, config) {
   }
 
   const taskIds = task.task_ids || (task.task_id ? [task.task_id] : []);
+  const totalParts = Array.isArray(videoInfo.parts) ? videoInfo.parts.length : 0;
+  const submittedParts = videosPayload.length;
 
   return {
     success: true,
@@ -424,6 +427,15 @@ async function transcribeBilibili(url, options, config) {
     videoInfo,
     submittedVideos: videosPayload,
     response: task,
+    // 2026-12-05：合集引导（B1）。真实数据里 3 条 Skill 任务全是单条，
+    // --batch-all 真实使用 0 次——最该被用上的能力没人发现。
+    // 这里不替用户做决定，只把「还有几 P 没转」和「怎么说」交给 Agent，
+    // 由 Agent 在回复里问一句；批量仍需用户确认，不自动提交、不额外扣额度。
+    next_step: !options['batch-all'] && totalParts > 1 && submittedParts === 1
+      ? `这是一个 ${totalParts} P 的合集，本次只提交了第 ${options.page || '1'} P。`
+        + `如果用户要整集，可以说：「把这个合集全部转成文字」，执行 --batch-all 一次提交；`
+        + `也可以先看全部 P 的标题再决定：${buildAttributedUrl('/home', { client: 'skill' })}`
+      : undefined,
     // 二次转化入口：命令行只做「提交 + 取文本」，大纲/思维导图/问答/文件夹管理
     // 都在网页端，把 Agent 的用户导回带渠道归因的落地页（from/c 见 scripts/channel.js）
     portal_url: buildAttributedUrl('/skills', { client: 'skill' }),
@@ -548,7 +560,18 @@ async function pollTask(options = {}) {
       // 后端根本不返回这个 key，导致所有失败一律显示「未知错误」，
       // 用户/Agent 完全拿不到「为什么失败」。
       const reason = status.error_msg || status.errorMessage || status.error || '未返回失败原因';
-      throw new Error(`任务 ${taskId} 失败（${status.current_step || '未知阶段'}）: ${reason}`);
+      // 2026-12-05：失败要能进埋点，否则运维只能看到「有人提交了」，
+      // 看不到「失败在哪个阶段」。这一步是静默的，不影响报错文案。
+      await reportClientEvent({
+        eventName: 'skill_task_failed',
+        errorCode: status.error_code || status.current_step || 'TASK_FAILED',
+        platformTaskId: taskId,
+        durationSec: Number(status.duration) || undefined
+      });
+      throw Object.assign(
+        new Error(`任务 ${taskId} 失败（${status.current_step || '未知阶段'}）: ${reason}`),
+        { reported: true }
+      );
     }
 
     console.log(`⏳ 任务 ${taskId} 进行中... status=${taskStatus} progress=${progress} 已等待 ${elapsed}s`);
@@ -614,8 +637,17 @@ async function main() {
 }
 
 if (require.main === module) {
-  main().catch((error) => {
+  main().catch(async (error) => {
     console.error(error.message || error);
+    // 提交前就失败的（链接无效 / Key 失效 / 额度不足 / 触发限流）不会创建任务，
+    // 服务端没有记录，这条事件是它们进埋点的唯一出口。
+    // 已经在上游上报过的（reported=true）不重复报，避免把一次失败算成两次。
+    if (!error.reported) {
+      await reportClientEvent({
+        eventName: 'skill_call_failed',
+        errorCode: error.errorCode || (error.status ? `HTTP_${error.status}` : 'CLIENT_ERROR')
+      });
+    }
     process.exit(1);
   });
 }

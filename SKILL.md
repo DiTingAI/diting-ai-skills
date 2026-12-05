@@ -147,6 +147,11 @@ node scripts/transcribe.js --url "https://www.bilibili.com/video/BV1f6HheYExS" -
 node scripts/transcribe.js --url "https://www.bilibili.com/video/BV1f6HheYExS" --batch-all
 ```
 
+> **单 P 提交时看 `next_step`（v1.0.12 起）**：如果是多 P / 合集但只提交了一个分P，返回体会多一个
+> `next_step` 字段，写明「这个合集共 N P，本次只提交了第 X P」。
+> **交付结果时把这句话转述给用户并问一次「要不要整集转」**，不要自动执行 `--batch-all`——
+> 批量会按每条视频扣额度，必须由用户确认。
+
 ### 3. 抖音 / 小红书转写
 
 ```bash
