@@ -148,7 +148,7 @@ Examples:
   # B 站视频转写
   diting transcribe --url "https://www.bilibili.com/video/BV1f6HheYExS"
 
-  # 抖音 / 小红书（可直接贴 App 复制出来的整段分享文案）
+  # 短视频 / 图文平台（可直接贴 App 复制出来的整段分享文案）
   diting transcribe --url "https://v.douyin.com/xxxxxxx/"
   diting transcribe --url "https://www.xiaohongshu.com/explore/xxxxxxx"
 
@@ -182,8 +182,8 @@ Environment:
   DITING_SKILL_TELEMETRY  Optional. 设为 0 关闭匿名埋点上报
 
 Note:
-  - 支持四类转写输入：B 站（单视频 / 多P / 合集批量）、抖音、小红书、本地音视频文件。
-  - 抖音 / 小红书 / 本地上传走开放 API（/v1/transcriptions/*），单文件上限 200MB；
+  - 支持四类转写输入：B 站（单视频 / 多P / 合集批量）、短视频平台、图文平台、本地音视频文件。
+  - 短视频 / 图文平台 / 本地上传走开放 API（/v1/transcriptions/*），单文件上限 200MB；
     更大的文件请用网页端（上限 5GB）。
   - 链接来源不受支持时不会创建任务，也不扣额度。
   - 智能大纲、思维导图、问答、润色等 AI 功能的数据可通过

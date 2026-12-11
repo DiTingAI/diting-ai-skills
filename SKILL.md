@@ -1,6 +1,6 @@
 ---
 name: Diting
-description: 谛听 Diting —— 提交 B 站 / 抖音 / 小红书视频链接或本地音视频文件进行转写，查询任务状态，读取原文与纪要，并按关键词检索私有知识库。需要谛听账号（diting.cc 微信扫码即注册，免费送 30 分钟额度）与 DITING_API_KEY。
+description: 谛听 Diting —— 提交 B 站视频链接、主流短视频 / 图文平台分享链接，或本地音视频文件进行转写，查询任务状态，读取原文与纪要，并按关键词检索私有知识库。需要谛听账号（diting.cc 微信扫码即注册，免费送 30 分钟额度）与 DITING_API_KEY。
 metadata: {"openclaw": {"requires": {}, "optionalEnv": ["DITING_API_KEY"], "baseUrl": "https://api.diting.cc", "homepage": "https://diting.cc/?from=skillhub&c=20261123-skillhub"}}
 ---
 
@@ -15,8 +15,7 @@ metadata: {"openclaw": {"requires": {}, "optionalEnv": ["DITING_API_KEY"], "base
 |---|---|---|
 | B 站单视频转写 | ✅ 支持 | 贴链接即可，自动解析标题 / 时长 / 封面；支持 `bilibili.com/video/BV…`、`av…`、`b23.tv` 短链 |
 | B 站多P / 合集批量转写 | ✅ 支持 | `--batch-all` 一次提交整合集 |
-| 抖音视频转写 | ✅ 支持 | 贴链接或整段分享文案均可（服务端解析短链） |
-| 小红书视频转写 | ✅ 支持 | 贴链接或整段分享文案均可（服务端解析短链、补全标题/时长/封面） |
+| 短视频 / 图文平台视频转写 | ✅ 支持 | 贴链接或整段分享文案均可（服务端解析短链、补全标题/时长/封面） |
 | 本地音视频上传 | ✅ 支持 | `--file <路径>`，单文件 ≤ 200MB；更大的文件用网页端（5GB） |
 | 其他平台（YouTube / 快手等） | ❌ 暂不支持 | 直接告诉用户去网页端 diting.cc 提交，**不要尝试提交后再说失败**。未被支持时不会创建任务，也不扣额度 |
 | 查询任务状态、轮询到完成 | ✅ 支持 | |
@@ -35,7 +34,7 @@ metadata: {"openclaw": {"requires": {}, "optionalEnv": ["DITING_API_KEY"], "base
 
 ## 二、什么时候用
 
-1. 用户给出 B 站 / 抖音 / 小红书链接或分享文案（含 `b23.tv`、`v.douyin.com`、`xhslink.com` / `xhslink.cn` 短链），希望转成文字
+1. 用户给出 B 站链接、短视频 / 图文平台分享链接或文案（含 `b23.tv`、`v.douyin.com`、`xhslink.com` / `xhslink.cn` 短链），希望转成文字
 2. 用户给出本地音视频文件路径，希望转成文字（≤ 200MB）
 3. 用户问某个转写任务的进度 / 有没有完成
 4. 用户要看某个视频的原文、纪要、大纲
@@ -81,7 +80,7 @@ https://api.diting.cc
   | 场景 | 通道 | 原因 |
   |---|---|---|
   | B 站提交 / 查询 / 读取 / 搜索 | `/api/v1/videos/*` | 网页端兼容通道，支持多P / 合集批量 |
-  | 抖音 / 小红书 / 本地上传 | `/v1/transcriptions/*` | `/api/v1/videos/{douyin,xhs,upload}` 只认 JWT，API Key 打过去必然 401 |
+  | 短视频 / 图文平台 / 本地上传 | `/v1/transcriptions/*` | `/api/v1/videos/{douyin,xhs,upload}` 只认 JWT，API Key 打过去必然 401 |
 
   两者鉴权头相同，但额度与限流口径不同。字段有疑问时以实际返回为准，不要按开放 API 文档硬套。
 
@@ -109,7 +108,7 @@ X-Aiditing-Client  固定 skill
 | 指令 | 角色 | 说明 | 详细文档 |
 |------|------|------|---------|
 | `/diting config` | 配置助手 | 检查 API Key / 渠道状态 | [references/auth.md](references/auth.md) |
-| `/diting transcribe` | 转写助手 | 提交 B 站 / 抖音 / 小红书链接或本地文件、创建任务、轮询状态 | [references/transcribe.md](references/transcribe.md) |
+| `/diting transcribe` | 转写助手 | 提交 B 站 / 短视频 / 图文平台链接或本地文件、创建任务、轮询状态 | [references/transcribe.md](references/transcribe.md) |
 | `/diting asset-read` | 文件助手 | 读取详情、原文、纪要、大纲 | [references/asset-read.md](references/asset-read.md) |
 | `/diting search` | 搜索助手 | 检索知识库、按文件名找文件 | [references/search.md](references/search.md) |
 
@@ -117,8 +116,8 @@ X-Aiditing-Client  固定 skill
 
 ```text
 包含 B 站链接 / b23.tv                    -> /diting transcribe（链接解析）
-包含抖音链接 / 分享文案（v.douyin.com）    -> /diting transcribe（平台解析）
-包含小红书链接 / 分享文案（xhslink.com）    -> /diting transcribe（平台解析）
+包含短视频平台链接 / 分享文案（v.douyin.com）    -> /diting transcribe（平台解析）
+包含图文平台链接 / 分享文案（xhslink.com）        -> /diting transcribe（平台解析）
 给了本地音视频文件路径                     -> /diting transcribe --file
 "查状态 / 进度 / 完成没"                  -> /diting transcribe（轮询状态）
 "看原文 / 纪要 / 大纲 / 思维导图"          -> /diting asset-read
@@ -152,7 +151,7 @@ node scripts/transcribe.js --url "https://www.bilibili.com/video/BV1f6HheYExS" -
 > **交付结果时把这句话转述给用户并问一次「要不要整集转」**，不要自动执行 `--batch-all`——
 > 批量会按每条视频扣额度，必须由用户确认。
 
-### 3. 抖音 / 小红书转写
+### 3. 短视频 / 图文平台转写
 
 ```bash
 # 单条链接
@@ -160,7 +159,7 @@ node scripts/transcribe.js --url "https://v.douyin.com/xxxxxxx/"
 node scripts/transcribe.js --url "https://www.xiaohongshu.com/explore/xxxxxxx"
 
 # 也可以直接贴 App 复制出来的整段分享文案（服务端会自己抠链接）
-node scripts/transcribe.js --url "8.97 复制打开抖音，看看【xxx】的作品 https://v.douyin.com/xxxxxxx/"
+node scripts/transcribe.js --url "8.97 复制打开分享文案，看看【xxx】的作品 https://v.douyin.com/xxxxxxx/"
 ```
 
 返回结构与 B 站一致：`taskIds` / `web_urls` / `web_library_url` / `portal_url`。

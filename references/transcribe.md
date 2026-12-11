@@ -5,8 +5,8 @@
 当前支持四类转写输入：
 
 - B 站链接（单视频 / 多P / 合集批量）→ `/api/v1/videos/bilibili/*`
-- 抖音链接或分享文案 → `/v1/transcriptions/douyin*`
-- 小红书链接或分享文案 → `/v1/transcriptions/xhs*`
+- 短视频平台链接或分享文案 → `/v1/transcriptions/douyin*`
+- 图文平台链接或分享文案 → `/v1/transcriptions/xhs*`
 - 本地音视频文件（≤ 200MB）→ `/v1/transcriptions/upload`
 
 另支持：查询转写任务状态、轮询等待任务完成。
@@ -144,7 +144,7 @@ DELETE /api/v1/videos/{task_id}
 
 ---
 
-## 2. 抖音 / 小红书转写（开放 API）
+## 2. 短视频 / 图文平台转写（开放 API）
 
 > 为什么不用 `/api/v1/videos/{platform}/*`：那组路由挂的是 `mainmw.AuthRequired`（只认 JWT），
 > API Key 打过去必然 401。开放 API 的 `/v1/*` 走 `VerifyAPIKey`，才是给脚本用的通道。
@@ -284,7 +284,7 @@ GET /api/v1/videos
 
 ## 5. 使用建议
 
-- 先调 check 探测元数据，再把 `video_url_resolved` + `title` + `duration` 带回 process（抖音 / 小红书）
+- 先调 check 探测元数据，再把 `video_url_resolved` + `title` + `duration` 带回 process（短视频 / 图文平台）
 - B 站先 check 拿 parts / season_id，再按单条或 `--batch-all` 提交
 - 查询状态时使用轮询方式，间隔建议 5-10 秒
 - 状态为 completed 时获取完整结果
@@ -298,7 +298,7 @@ GET /api/v1/videos
 
 | 废弃接口 | 替代方案 |
 |----------|----------|
-| `POST /api/record/create` | B 站用 `/api/v1/videos/bilibili/process`；抖音 / 小红书用 `/v1/transcriptions/{douyin,xhs}`；本地文件用 `/v1/transcriptions/upload` |
+| `POST /api/record/create` | B 站用 `/api/v1/videos/bilibili/process`；短视频 / 图文平台用 `/v1/transcriptions/{douyin,xhs}`；本地文件用 `/v1/transcriptions/upload` |
 | `POST /api/record/update` | 使用网页版 https://diting.cc |
 | `POST /api/record/retry` | `POST /api/v1/videos/{video_id}/retry` |
 | `POST /api/record/delete` | `DELETE /api/v1/videos/{task_id}` |
@@ -318,7 +318,7 @@ GET /api/v1/videos
 node scripts/transcribe.js --url "https://www.bilibili.com/video/BV1f6HheYExS"
 ```
 
-### 抖音 / 小红书视频转写
+### 短视频 / 图文平台视频转写
 
 ```bash
 node scripts/transcribe.js --url "https://v.douyin.com/xxxxxxx/"

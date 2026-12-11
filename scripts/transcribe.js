@@ -21,14 +21,14 @@ const MAX_UPLOAD_MB = 200;
 
 const PLATFORM_LABELS = {
   bilibili: 'B 站',
-  douyin: '抖音',
-  xhs: '小红书'
+  douyin: '短视频平台',
+  xhs: '图文平台'
 };
 
 /**
  * 平台识别（2026-11-25 新增）。
  *
- * 抖音/小红书的短链（v.douyin.com、xhslink.com）和 App 分享文案
+ * 短视频 / 图文平台的短链（v.douyin.com、xhslink.com）和 App 分享文案
  * 都由服务端做 302 解析与规范化，所以这里只负责「判断这是谁家的链接」，
  * 不自己展开短链——展开逻辑一旦和网页端不一致，就会出现
  * 「网页端能提交、CLI 说链接无效」这种最难解释的错。
@@ -36,8 +36,8 @@ const PLATFORM_LABELS = {
 const PLATFORM_PATTERNS = [
   { platform: 'bilibili', patterns: [/bilibili\.com/i, /b23\.tv/i] },
   { platform: 'douyin', patterns: [/douyin\.com/i, /iesdouyin\.com/i] },
-  // 小红书 App 现在分享出来的是 xhslink.cn（不是 .com），两者都要认；
-  // 后端 services/platform_video_test.go 的「小红书短链cn真实形态」用例也是这个形态。
+  // 图文平台 App 现在分享出来的是 xhslink.cn（不是 .com），两者都要认；
+  // 后端 services/platform_video_test.go 的「短链 cn 真实形态」用例也是这个形态。
   { platform: 'xhs', patterns: [/xiaohongshu\.com/i, /xhslink\.(?:com|cn)/i] }
 ];
 
@@ -64,7 +64,7 @@ function detectPlatform(input) {
 }
 
 /**
- * 检查抖音 / 小红书视频信息
+ * 检查短视频 / 图文平台视频信息
  * 接口: POST /v1/transcriptions/{platform}/check
  *
  * 为什么走 /v1 而不是 /api/v1/videos/{platform}/check：
@@ -79,7 +79,7 @@ async function checkPlatformVideo(platform, url, config) {
     method: 'POST',
     apiPath: `/v1/transcriptions/${platform}/check`,
     body: { video_url: url },
-    // 抖音 / 小红书的元数据要走家宽 worker（yt-dlp 对这两个站直接请求必然失败），
+    // 这两类平台的元数据要走家宽 worker（yt-dlp 对这两个站直接请求必然失败），
     // 比 B 站慢一个量级；给 2 分钟，超时也要报出来而不是把 CLI 挂死。
     timeoutMs: 120000
   });
@@ -88,7 +88,7 @@ async function checkPlatformVideo(platform, url, config) {
 }
 
 /**
- * 提交抖音 / 小红书转写任务
+ * 提交短视频 / 图文平台转写任务
  * 接口: POST /v1/transcriptions/{platform}
  */
 async function submitPlatformTask(platform, payload, config) {
@@ -504,7 +504,7 @@ async function transcribe(options = {}) {
   const url = options.url;
   if (!url) {
     throw new Error(
-      '缺少 --url 或 --file 参数。支持 B 站 / 抖音 / 小红书链接；本地音视频请用 --file <文件路径>'
+      '缺少 --url 或 --file 参数。支持 B 站 / 短视频 / 图文平台链接；本地音视频请用 --file <文件路径>'
     );
   }
 
@@ -512,7 +512,7 @@ async function transcribe(options = {}) {
   if (!platform) {
     throw new Error(
       `暂不支持该链接：${url}\n` +
-      '当前支持 B 站、抖音、小红书；本地音视频请用 --file <路径>。' +
+      '当前支持 B 站、短视频平台、图文平台；本地音视频请用 --file <路径>。' +
       `其他平台（YouTube / 快手等）请在网页端提交：${buildAttributedUrl('/home', { client: 'skill' })}\n` +
       '本次未创建任务，不消耗额度。'
     );

@@ -1,12 +1,12 @@
 # 谛听 AI Skills（Diting Skill）
 
-[![Version](https://img.shields.io/badge/version-1.0.12-green.svg)]()
+[![Version](https://img.shields.io/badge/version-1.0.13-green.svg)]()
 [![License: MIT-0](https://img.shields.io/badge/License-MIT--0-blue.svg)](https://opensource.org/licenses/MIT-0)
 [![Node](https://img.shields.io/badge/Node.js-18%2B-lightgrey.svg)]()
 [![GitHub Stars](https://img.shields.io/github/stars/DiTingAI/diting-ai-skills?style=social)](https://github.com/DiTingAI/diting-ai-skills)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://ditingai.github.io/diting-ai-skills/)
 
-**B 站 / 抖音 / 小红书视频 + 本地音视频 → 逐字稿 + AI 纪要，Agent 一句话调用；结果沉淀进可检索的私有知识库。**
+**B 站视频、主流短视频 / 图文平台分享链接 + 本地音视频 → 逐字稿 + AI 纪要，Agent 一句话调用；结果沉淀进可检索的私有知识库。**
 
 适配 SkillHub / 小龙虾助手 / WorkBuddy / Cursor / Claude / Codex 等可直接执行 shell 命令的 Agent。
 （WorkBuddy = 腾讯云 CodeBuddy 团队的桌面 AI 智能体，底层兼容 OpenClaw 技能体系，可在 SkillHub 商店直接装本 Skill。）
@@ -19,8 +19,7 @@
 |---|---|
 | B 站单视频转写（含 `b23.tv` 短链） | ✅ |
 | B 站多P / 合集批量转写（`--batch-all`） | ✅ |
-| 抖音视频转写（链接或整段分享文案） | ✅ |
-| 小红书视频转写（链接或整段分享文案） | ✅ |
+| 短视频 / 图文平台视频转写（链接或整段分享文案） | ✅ |
 | 本地音视频上传（`--file`，单文件 ≤ 200MB） | ✅ |
 | 任务状态查询、轮询到完成 | ✅ |
 | 读取原文 / 纪要 / 大纲 / 思维导图 / 问答 / 润色结果 | ✅（只读） |
@@ -62,7 +61,7 @@ echo 'export DITING_API_KEY=你的Key' >> ~/.zshrc && source ~/.zshrc
 ```bash
 diting transcribe --url "https://www.bilibili.com/video/BV1f6HheYExS"
 diting config        # 自查：Key 脱敏状态、渠道、base URL
-diting --version     # 1.0.12 (channel=skillhub)
+diting --version     # 1.0.13 (channel=skillhub)
 ```
 
 > **跑不通？九成是这三条**：
@@ -114,7 +113,7 @@ node scripts/transcribe.js --url "https://www.bilibili.com/video/BV1f6HheYExS" -
 # 整合集一次性提交
 node scripts/transcribe.js --url "https://www.bilibili.com/video/BV1f6HheYExS" --batch-all
 
-# 抖音 / 小红书（贴链接或整段分享文案都行）
+# 短视频 / 图文平台（贴链接或整段分享文案都行）
 node scripts/transcribe.js --url "https://v.douyin.com/xxxxxxx/"
 node scripts/transcribe.js --url "https://www.xiaohongshu.com/explore/xxxxxxx"
 
@@ -185,7 +184,7 @@ node scripts/transcribe.js --video-id <id> --delete
 export PATH="$HOME/.diting-skills:$PATH"
 ```
 
-**Q: 想转抖音 / 小红书 / 本地文件？**
+**Q: 想转短视频 / 图文平台链接 / 本地文件？**
 直接给链接或分享文案即可：`diting transcribe --url "<链接或分享文案>"`；
 本地文件用 `diting transcribe --file "<路径>"`（单文件 ≤ 200MB，更大文件请在网页端 <https://diting.cc> 上传）。
 YouTube / 快手等暂不支持，也会明确报错而不会白跑一次。
@@ -211,7 +210,7 @@ YouTube / 快手等暂不支持，也会明确报错而不会白跑一次。
 
 ## 九、版本
 
-- **当前版本**：v1.0.12（2026-12-05）
+- **当前版本**：v1.0.13（2026-12-11）
 - **变更历史**：[CHANGELOG.md](CHANGELOG.md)
 - 本版重点：转写与读取结果新增**免登录笔记页直链** `web_url` / `web_urls`，把用户接回网页端
   （完整笔记、思维导图、时间轴、跨视频检索只在网页端）。上一版 1.0.6 修复了搜索误判、
