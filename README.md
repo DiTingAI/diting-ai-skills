@@ -134,6 +134,17 @@ DITING_SKILL_CHANNEL=<渠道> DITING_SKILL_CAMPAIGN=<活动> \
 
 > 脚本只用 Node 内置 `fetch`，**不需要 `npm install`**。需要 Node.js 18+。
 
+### 方式 5：`npx skills`（通用 Agent）
+
+```bash
+npx skills add DiTingAI/diting-ai-skills --skill Diting --agent claude-code -y
+```
+
+> `npx skills`（vercel-labs/skills CLI）会自动发现本仓库的根目录 `SKILL.md`，Skill 名为 `Diting`，并安装到对应 Agent 的技能目录。
+> 注意：`skills` CLI 自身要求 **Node.js ≥ 22.20**；如果本机是 Node 18 / 20，请使用上面的 `install.sh` 方式（本 Skill 本身只需 Node.js 18+）。
+> 通过 `npx skills` 从 GitHub 安装时，可设置 `export DITING_SKILL_CHANNEL=github DITING_SKILL_CAMPAIGN=20261216-github-skills` 让渠道归因指向 GitHub。
+
+
 ---
 
 ## 四、用法

@@ -23,6 +23,14 @@ API Key 是在账号里生成的，没有匿名通道。
 curl -sSL https://raw.githubusercontent.com/DiTingAI/diting-ai-skills/main/install.sh | bash
 ```
 
+### 其他安装方式：npx skills
+
+```bash
+npx skills add DiTingAI/diting-ai-skills --skill Diting --agent claude-code -y
+```
+
+> `npx skills` CLI 自身要求 Node.js ≥ 22.20；本 Skill 本身运行只需 Node.js 18+。Node 18/20 请使用上面的 `install.sh`。
+
 其他安装方式（SkillHub、手动源码包、Claude Code / Cursor / OpenClaw 渠道）见 [GitHub README](https://github.com/DiTingAI/diting-ai-skills/blob/main/README.md)。
 
 ## 第 3 步：配置并跑第一条命令

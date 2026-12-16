@@ -118,6 +118,8 @@ diting asset-read --task-id &lt;task_id&gt; --type summary</code></pre>
             <p>支持 B站公开视频（BV / av / b23.tv 短链 / 多P合集）、主流短视频/图文平台分享链接或整段分享文案、本地音视频（CLI 单文件 ≤200MB，网页端 5GB 以内）。其他平台暂不支持，会明确报错且不扣额度；付费课程、充电专属、会员专享等非公开内容及纯音乐/纯画面不在处理范围。</p>
             <h3>免费额度怎么算？</h3>
             <p>每月 30 分钟免费额度，5 分钟以内短视频不扣时长。额度只在「音频提取完成」后扣减；链接非法、平台不支持、解析失败不会创建任务也不扣额度。实际耗时取决于视频时长、网络与当前队列。</p>
+            <h3>可以用 npx skills 安装吗？</h3>
+            <p>可以。命令：<code>npx skills add DiTingAI/diting-ai-skills --skill Diting --agent claude-code -y</code>。注意 <code>npx skills</code> CLI 自身需要 Node.js ≥ 22.20；本 Skill 本身运行只需 Node.js 18+。如果使用 Node 18/20，请改用 <code>install.sh</code> 安装。</p>
             <h3>报 401 / 402 / 命令找不到怎么办？</h3>
             <p>401 / Key 无效：到 <a href="https://diting.cc/skills?from=github&c=20261216-github-skills&client=skill" target="_blank" rel="noopener">diting.cc/skills</a> 重新生成并 <code>export DITING_API_KEY=新Key</code>；402 / 可用时长不足：额度是账号级的，查看套餐；<code>command not found: diting</code>：用 <code>node bin/diting.js ...</code> 或把 <code>~/.diting-skills</code> 加入 PATH。</p>
 

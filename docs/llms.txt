@@ -22,7 +22,7 @@
 ## 快速开始
 
 1. 在 https://diting.cc/skills?from=github&c=20261216-github-skills&client=skill 微信扫码登录并创建 API Key（每月 30 分钟免费额度，5 分钟以内短视频不扣时长）
-2. 安装：`curl -sSL https://raw.githubusercontent.com/DiTingAI/diting-ai-skills/main/install.sh | bash`
+2. 安装：`curl -sSL https://raw.githubusercontent.com/DiTingAI/diting-ai-skills/main/install.sh | bash`，或 `npx skills add DiTingAI/diting-ai-skills --skill Diting --agent claude-code -y`（npx skills CLI 需 Node.js ≥ 22.20）
 3. `export DITING_API_KEY=你的Key`
 4. `diting transcribe --url "https://www.bilibili.com/video/BV1f6HheYExS"`
 
