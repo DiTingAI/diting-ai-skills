@@ -252,6 +252,7 @@ export PATH="$HOME/.diting-skills:$PATH"
 - 仓库：<https://github.com/DiTingAI/diting-ai-skills>
 - 问题反馈：<https://github.com/DiTingAI/diting-ai-skills/issues>
 - 文档站：<https://ditingai.github.io/diting-ai-skills/>
+- 讨论区 / FAQ：<https://github.com/DiTingAI/diting-ai-skills/discussions/2>
 - API 文档：<https://diting.cc/api-doc.html>
 
 ## 十一、License
