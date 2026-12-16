@@ -1,12 +1,12 @@
 # 谛听 AI Skills（Diting Skill）
 
-[![Version](https://img.shields.io/badge/version-1.0.13-green.svg)]()
+[![Version](https://img.shields.io/badge/version-1.0.14-green.svg)]()
 [![License: MIT-0](https://img.shields.io/badge/License-MIT--0-blue.svg)](https://opensource.org/licenses/MIT-0)
 [![Node](https://img.shields.io/badge/Node.js-18%2B-lightgrey.svg)]()
 [![GitHub Stars](https://img.shields.io/github/stars/DiTingAI/diting-ai-skills?style=social)](https://github.com/DiTingAI/diting-ai-skills)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://ditingai.github.io/diting-ai-skills/)
 
-**B 站视频、主流短视频 / 图文平台分享链接 + 本地音视频 → 逐字稿 + AI 纪要，Agent 一句话调用；结果沉淀进可检索的私有知识库。**
+**视频、主流短视频 / 图文平台分享链接 + 本地音视频 → 逐字稿 + AI 纪要，Agent 一句话调用；结果沉淀进可检索的私有知识库。**
 
 适配 SkillHub / 小龙虾助手 / WorkBuddy / Cursor / Claude / Codex 等可直接执行 shell 命令的 Agent。
 （WorkBuddy = 腾讯云 CodeBuddy 团队的桌面 AI 智能体，底层兼容 OpenClaw 技能体系，可在 SkillHub 商店直接装本 Skill。）
@@ -17,8 +17,8 @@
 
 | 能力 | 状态 |
 |---|---|
-| B 站单视频转写（含 `b23.tv` 短链） | ✅ |
-| B 站多P / 合集批量转写（`--batch-all`） | ✅ |
+| 单视频转写（含短链） | ✅ |
+| 多P / 合集批量转写（`--batch-all`） | ✅ |
 | 短视频 / 图文平台视频转写（链接或整段分享文案） | ✅ |
 | 本地音视频上传（`--file`，单文件 ≤ 200MB） | ✅ |
 | 任务状态查询、轮询到完成 | ✅ |
@@ -26,7 +26,7 @@
 | 按关键词检索私有知识库、按文件名搜文件 | ✅ |
 | 视频列表、重试 | ✅ |
 | 删除视频 | ❌ 暂不支持（接口只认网页登录态，用网页端） |
-| YouTube / 快手等其他平台 | ❌ 暂不支持，用网页端 |
+| 其他平台 | ❌ 暂不支持，用网页端 |
 | 重命名 / 标签 / 文件夹管理 | ❌ 暂不支持，用网页端 |
 | 重新生成大纲 / 思维导图 / 问答 / 润色 | ❌ 暂不支持，网页端生成后可读 |
 
@@ -45,7 +45,7 @@
 
 ### 1. 获取 API Key
 
-打开 <https://diting.cc/skills?from=skillhub&c=20261123-skillhub&client=skill>，
+打开 <https://diting.cc/skills?from=skillhub&c=20261216-skillhub-v2&client=skill>，
 微信扫码登录（没有账号就是注册），登录后点「创建 API Key」。
 
 ### 2. 配置环境变量
@@ -59,15 +59,15 @@ echo 'export DITING_API_KEY=你的Key' >> ~/.zshrc && source ~/.zshrc
 ### 3. 跑第一条命令
 
 ```bash
-diting transcribe --url "https://www.bilibili.com/video/BV1f6HheYExS"
+diting transcribe --url "https://www.example.com/video/BV1f6HheYExS"
 diting config        # 自查：Key 脱敏状态、渠道、base URL
-diting --version     # 1.0.13 (channel=skillhub)
+diting --version     # 1.0.14 (channel=skillhub)
 ```
 
 > **跑不通？九成是这三条**：
 > ① `command not found: diting` → 用 `node bin/diting.js ...`，或把 `~/.diting-skills` 加进 `PATH`；
 > ② `401` / Key 无效 → Key 没导出或复制不全，先跑 `diting config` 自查，再 `export DITING_API_KEY=新Key`；
-> ③ `402` / `E2004` 可用时长不足 → 额度是账号级的，去 <https://diting.cc/pricing?from=skillhub&c=20261123-skillhub&client=skill> 买时长包。
+> ③ `402` / `E2004` 可用时长不足 → 额度是账号级的，去 <https://diting.cc/pricing?from=skillhub&c=20261216-skillhub-v2&client=skill> 买时长包。
 >
 > 其余报错与排查顺序见下方 [七、常见问题](#七常见问题)，完整错误码表见 [ERROR_HANDLING.md](ERROR_HANDLING.md)。
 
@@ -105,17 +105,17 @@ node bin/diting.js --help
 
 ```bash
 # 单视频转写
-node scripts/transcribe.js --url "https://www.bilibili.com/video/BV1f6HheYExS"
+node scripts/transcribe.js --url "https://www.example.com/video/BV1f6HheYExS"
 
 # 看合集有几 P（默认第 1P）
-node scripts/transcribe.js --url "https://www.bilibili.com/video/BV1f6HheYExS" --page 2
+node scripts/transcribe.js --url "https://www.example.com/video/BV1f6HheYExS" --page 2
 
 # 整合集一次性提交
-node scripts/transcribe.js --url "https://www.bilibili.com/video/BV1f6HheYExS" --batch-all
+node scripts/transcribe.js --url "https://www.example.com/video/BV1f6HheYExS" --batch-all
 
 # 短视频 / 图文平台（贴链接或整段分享文案都行）
-node scripts/transcribe.js --url "https://v.douyin.com/xxxxxxx/"
-node scripts/transcribe.js --url "https://www.xiaohongshu.com/explore/xxxxxxx"
+node scripts/transcribe.js --url "https://<短链>/xxxxxxx"
+node scripts/transcribe.js --url "https://<平台>/explore/xxxxxxx"
 
 # 本地音视频（单文件 ≤ 200MB）
 node scripts/transcribe.js --file "/path/to/meeting.mp4"
@@ -144,8 +144,8 @@ node scripts/transcribe.js --video-id <id> --delete
 
 命令行负责「提交 + 取文本」。重新生成大纲 / 思维导图、批量管理文件、导出 Obsidian 等结构化加工在网页端完成：
 
-- 工作台：<https://diting.cc/home?from=skillhub&c=20261123-skillhub&client=skill>
-- 额度与套餐：<https://diting.cc/pricing?from=skillhub&c=20261123-skillhub&client=skill>
+- 工作台：<https://diting.cc/home?from=skillhub&c=20261216-skillhub-v2&client=skill>
+- 额度与套餐：<https://diting.cc/pricing?from=skillhub&c=20261216-skillhub-v2&client=skill>
 
 `transcribe` 的返回值里带 `portal_url`，可直接给用户。
 
@@ -171,11 +171,11 @@ node scripts/transcribe.js --video-id <id> --delete
 ## 七、常见问题
 
 **Q: 报 401 / API Key 无效？**
-去 <https://diting.cc/skills?from=skillhub&c=20261123-skillhub&client=skill> 重新生成，然后 `export DITING_API_KEY=新Key`。
+去 <https://diting.cc/skills?from=skillhub&c=20261216-skillhub-v2&client=skill> 重新生成，然后 `export DITING_API_KEY=新Key`。
 （怀疑 Key 泄露时，在同一页面删除旧 Key 即可。）
 
 **Q: 报 402 / 可用时长不足，或 429 今日次数达上限？**
-免费额度按账号计。查看套餐：<https://diting.cc/pricing?from=skillhub&c=20261123-skillhub&client=skill>。
+免费额度按账号计。查看套餐：<https://diting.cc/pricing?from=skillhub&c=20261216-skillhub-v2&client=skill>。
 
 **Q: `command not found: diting`？**
 用 `node bin/diting.js ...` 或自行把目录加到 PATH：
@@ -187,30 +187,18 @@ export PATH="$HOME/.diting-skills:$PATH"
 **Q: 想转短视频 / 图文平台链接 / 本地文件？**
 直接给链接或分享文案即可：`diting transcribe --url "<链接或分享文案>"`；
 本地文件用 `diting transcribe --file "<路径>"`（单文件 ≤ 200MB，更大文件请在网页端 <https://diting.cc> 上传）。
-YouTube / 快手等暂不支持，也会明确报错而不会白跑一次。
+其他平台暂不支持，也会明确报错而不会白跑一次。
 
 ---
 
-## 八、演示视频（录制于 v1.0.1，安装步骤请以本文为准）
+## 八、演示
 
-[![在 B 站观看完整演示](https://img.shields.io/badge/Bilibili-观看完整演示-FB7299?style=flat-square&logo=bilibili&logoColor=white)](https://www.bilibili.com/video/BV1T7Td69EyF)
-
-完整演示约 4 分钟：<https://www.bilibili.com/video/BV1T7Td69EyF>
-
-> ⚠️ 这条视频录制于 2026-07-07（v1.0.1），有 3 处已经变化，**照做前先看这里**：
->
-> 1. **安装方式已换**：视频里讲的是「下载 zip / 用提示词安装」，现在只要一条 `install.sh`
->    命令（见第三节）。旧提示词里的下载地址指向一个已经不存在的仓库，会 404。
-> 2. **取 Key 页面已换**：`diting.cc/home/apikey` → `diting.cc/skills`
->    （用第五节那条带 `from=skillhub` 的链接）。
-> 3. **能力边界**：视频里演示的「英文一键翻译」「语义润色」是**网页端**功能，
->    本 Skill 只负责「转写 → 读取原文/纪要 → 检索知识库」。
->
-> 视频讲的「3 步工作流」（装 Skill → 贴链接 → 提问式学习）本身仍然成立。
+演示视频与操作示例见文档站：<https://ditingai.github.io/diting-ai-skills/>
+（录制内容较早，安装步骤以本文第三节为准）。
 
 ## 九、版本
 
-- **当前版本**：v1.0.13（2026-12-11）
+- **当前版本**：v1.0.14（2026-12-16）
 - **变更历史**：[CHANGELOG.md](CHANGELOG.md)
 - 本版重点：转写与读取结果新增**免登录笔记页直链** `web_url` / `web_urls`，把用户接回网页端
   （完整笔记、思维导图、时间轴、跨视频检索只在网页端）。上一版 1.0.6 修复了搜索误判、

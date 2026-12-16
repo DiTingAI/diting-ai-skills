@@ -1,7 +1,14 @@
 #!/usr/bin/env node
 
 const { execSync } = require('child_process');
+const fs = require('fs');
+const os = require('os');
 const path = require('path');
+
+// 测试时关掉埋点并指向临时 home：否则 v1.0.14 起的 skill_first_run 会真的打到线上，
+// 还会在开发者本机 ~/.diting-skills 留下 first_run 标记，污染真实数据。
+process.env.DITING_SKILL_TELEMETRY = '0';
+process.env.DITING_SKILL_HOME = fs.mkdtempSync(path.join(os.tmpdir(), 'diting-cli-test-'));
 
 function describe(name, fn) {
   console.log(`\n📝 ${name}:`);

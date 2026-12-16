@@ -8,6 +8,7 @@ const {
   formatJson,
   getConfig,
   libraryUrl,
+  maybeReportFirstRun,
   parseArgs,
   reportClientEvent,
   requestJSON,
@@ -20,7 +21,7 @@ const {
 const MAX_UPLOAD_MB = 200;
 
 const PLATFORM_LABELS = {
-  bilibili: 'B 站',
+  bilibili: '视频平台',
   douyin: '短视频平台',
   xhs: '图文平台'
 };
@@ -80,7 +81,7 @@ async function checkPlatformVideo(platform, url, config) {
     apiPath: `/v1/transcriptions/${platform}/check`,
     body: { video_url: url },
     // 这两类平台的元数据要走家宽 worker（yt-dlp 对这两个站直接请求必然失败），
-    // 比 B 站慢一个量级；给 2 分钟，超时也要报出来而不是把 CLI 挂死。
+    // 比短链解析慢一个量级；给 2 分钟，超时也要报出来而不是把 CLI 挂死。
     timeoutMs: 120000
   });
 
@@ -183,7 +184,7 @@ async function uploadLocalFile(filePath, options, config) {
 }
 
 /**
- * 检查 B 站视频信息
+ * 检查视频信息
  * 接口: POST /api/v1/videos/bilibili/check ✅ 存在
  */
 async function checkBilibiliVideo(url, config) {
@@ -199,7 +200,7 @@ async function checkBilibiliVideo(url, config) {
 }
 
 /**
- * 提交 B 站视频处理任务
+ * 提交视频处理任务
  * 接口: POST /api/v1/videos/bilibili/process ✅ 存在
  */
 async function submitProcessTask(videos, config) {
@@ -356,7 +357,7 @@ function isValidBilibiliUrl(url) {
  * b23.tv 短链（2026-11-25 补）
  *
  * 短链里没有 BV 号，客户端无法还原成标准页地址，只能原样交给服务端解析
- * （diting-api services/video_service.go:357 明确把 b23.tv 视为 B 站域名）。
+ * （diting-api services/video_service.go:357 明确把 b23.tv 视为该平台域名）。
  * 此前本地校验只认 BV/av，导致 SKILL.md 里写的「支持 b23.tv 短链」实际打不通。
  */
 function isBilibiliShortUrl(url) {
@@ -366,10 +367,10 @@ function isBilibiliShortUrl(url) {
 async function transcribeBilibili(url, options, config) {
   const extractedUrl = extractBilibiliUrl(url) || (isBilibiliShortUrl(url) ? String(url).trim() : null);
   if (!extractedUrl) {
-    throw new Error('请输入有效的 B 站视频链接（支持 bilibili.com/video/BV…、av…、b23.tv 短链）');
+    throw new Error('请输入有效的视频链接（支持 BV 号、av 号与短链）');
   }
 
-  console.log(`🔍 正在获取 B 站视频信息: ${extractedUrl}`);
+  console.log(`🔍 正在获取视频信息: ${extractedUrl}`);
   const videoInfo = await checkBilibiliVideo(extractedUrl, config);
 
   const parts = videoInfo.parts || [];
@@ -451,7 +452,7 @@ async function transcribeBilibili(url, options, config) {
 
 async function transcribePlatform(platform, url, options, config) {
   const label = PLATFORM_LABELS[platform] || platform;
-  // 分享文案里常带一堆话术（「复制打开抖音…」），服务端能自己抠 URL，
+  // 分享文案里常带一堆话术（「复制打开 App…」），服务端能自己抠 URL，
   // 但先抠一次可以让日志和错误提示更可读；抠不到就整段交过去。
   const input = extractFirstUrl(url) || String(url).trim();
 
@@ -504,7 +505,7 @@ async function transcribe(options = {}) {
   const url = options.url;
   if (!url) {
     throw new Error(
-      '缺少 --url 或 --file 参数。支持 B 站 / 短视频 / 图文平台链接；本地音视频请用 --file <文件路径>'
+      '缺少 --url 或 --file 参数。支持视频 / 短视频 / 图文平台链接；本地音视频请用 --file <文件路径>'
     );
   }
 
@@ -512,8 +513,8 @@ async function transcribe(options = {}) {
   if (!platform) {
     throw new Error(
       `暂不支持该链接：${url}\n` +
-      '当前支持 B 站、短视频平台、图文平台；本地音视频请用 --file <路径>。' +
-      `其他平台（YouTube / 快手等）请在网页端提交：${buildAttributedUrl('/home', { client: 'skill' })}\n` +
+      '当前支持视频平台、短视频平台、图文平台；本地音视频请用 --file <路径>。' +
+      `其他平台请在网页端提交：${buildAttributedUrl('/home', { client: 'skill' })}\n` +
       '本次未创建任务，不消耗额度。'
     );
   }
@@ -583,6 +584,8 @@ async function pollTask(options = {}) {
 }
 
 async function main() {
+  // 直接跑 node scripts/transcribe.js 的路径也计一次首次运行（与 bin/diting.js 同口径）
+  await maybeReportFirstRun();
   const args = parseArgs(process.argv.slice(2));
   const config = getConfig(args);
 

@@ -5,6 +5,7 @@ const {
   buildAttributedUrl,
   channel,
   formatJson,
+  maybeReportFirstRun,
   parseArgs,
   pricingUrl,
   skillVersion,
@@ -106,9 +107,9 @@ Commands:
   config         Show API Key / base URL / channel status
 
 Transcribe Options:
-  --url          Video URL: Bilibili / Douyin / Xiaohongshu (share text is fine)
+  --url          Video URL or share text (long video / short video / image-text platforms)
   --file         Local audio/video file path (max 200MB)
-  --title        Optional title override (Douyin / Xiaohongshu)
+  --title        Optional title override (short-video / image-text platforms)
   --language     Optional source language, ISO 639-1 (e.g. en)
   --task-id      Task ID for polling/status
   --poll         Poll task status until completed
@@ -145,12 +146,11 @@ Update Options:
   --delete       Delete record
 
 Examples:
-  # B 站视频转写
-  diting transcribe --url "https://www.bilibili.com/video/BV1f6HheYExS"
+  # 视频转写
+  diting transcribe --url "https://www.example.com/video/BV1f6HheYExS"
 
   # 短视频 / 图文平台（可直接贴 App 复制出来的整段分享文案）
-  diting transcribe --url "https://v.douyin.com/xxxxxxx/"
-  diting transcribe --url "https://www.xiaohongshu.com/explore/xxxxxxx"
+  diting transcribe --url "https://<short-link>/xxxxxxx"
 
   # 本地音视频（单文件 ≤ 200MB）
   diting transcribe --file "/path/to/meeting.mp4"
@@ -178,11 +178,11 @@ Environment:
   DITING_API_KEY          Required. 获取地址: ${apiKeyUrl()}
   DITING_API_BASE_URL     Optional (default: https://api.diting.cc)
   DITING_SKILL_CHANNEL    Optional. 渠道标识，默认 skillhub（从其它渠道分发时覆盖）
-  DITING_SKILL_CAMPAIGN   Optional. 活动标识，默认 20261123-skillhub
+  DITING_SKILL_CAMPAIGN   Optional. 活动标识，默认 20261216-skillhub-v2
   DITING_SKILL_TELEMETRY  Optional. 设为 0 关闭匿名埋点上报
 
 Note:
-  - 支持四类转写输入：B 站（单视频 / 多P / 合集批量）、短视频平台、图文平台、本地音视频文件。
+  - 支持四类转写输入：视频平台（单视频 / 多P / 合集批量）、短视频平台、图文平台、本地音视频文件。
   - 短视频 / 图文平台 / 本地上传走开放 API（/v1/transcriptions/*），单文件上限 200MB；
     更大的文件请用网页端（上限 5GB）。
   - 链接来源不受支持时不会创建任务，也不扣额度。
@@ -210,6 +210,9 @@ if (!script) {
 }
 
 (async () => {
+  // 首次在本机执行任意命令时报一次 skill_first_run（本地 flag 去重、不需要 Key、失败静默）。
+  // 这是区分「下载量（机器拉包）」与「真有人跑过」的唯一口径。
+  await maybeReportFirstRun();
   const result = await script(args);
   console.log(formatJson(result));
 })().catch((error) => {

@@ -4,7 +4,7 @@
 
 当前支持四类转写输入：
 
-- B 站链接（单视频 / 多P / 合集批量）→ `/api/v1/videos/bilibili/*`
+- 视频平台链接（单视频 / 多P / 合集批量）→ `/api/v1/videos/bilibili/*`
 - 短视频平台链接或分享文案 → `/v1/transcriptions/douyin*`
 - 图文平台链接或分享文案 → `/v1/transcriptions/xhs*`
 - 本地音视频文件（≤ 200MB）→ `/v1/transcriptions/upload`
@@ -13,7 +13,7 @@
 
 **版本限制**:
 - 单文件上传上限 200MB（开放 API 闸门；网页端是 5GB）
-- 暂不支持 YouTube / 快手 等其他平台（请使用网页版 https://diting.cc）
+- 暂不支持其他平台（请使用网页版 https://diting.cc）
 - 暂不支持智能大纲生成、思维导图生成、问答、文本润色等AI功能（这些数据通过 `GET /api/v1/videos/{task_id}` 接口读取）
 - 暂不支持视频更新、重命名、标签、文件夹等管理操作（请使用网页版 https://diting.cc）
 
@@ -22,9 +22,9 @@
 
 ---
 
-## 1. B 站视频转写
+## 1. 视频平台转写
 
-### 检查 B 站视频
+### 检查视频信息
 
 ```text
 POST /api/v1/videos/bilibili/check
@@ -160,7 +160,7 @@ POST /v1/transcriptions/xhs/check
 
 ```json
 {
-  "video_url": "8.97 复制打开抖音，看看【xx】的作品 https://v.douyin.com/xxxxxxx/"
+  "video_url": "8.97 复制打开分享文案，看看【xx】的作品 https://v.douyin.com/xxxxxxx/"
 }
 ```
 
@@ -285,7 +285,7 @@ GET /api/v1/videos
 ## 5. 使用建议
 
 - 先调 check 探测元数据，再把 `video_url_resolved` + `title` + `duration` 带回 process（短视频 / 图文平台）
-- B 站先 check 拿 parts / season_id，再按单条或 `--batch-all` 提交
+- 视频平台先 check 拿 parts / season_id，再按单条或 `--batch-all` 提交
 - 查询状态时使用轮询方式，间隔建议 5-10 秒
 - 状态为 completed 时获取完整结果
 - 不支持的平台 / 非法链接：直接引导到网页端，不要反复重试
@@ -298,7 +298,7 @@ GET /api/v1/videos
 
 | 废弃接口 | 替代方案 |
 |----------|----------|
-| `POST /api/record/create` | B 站用 `/api/v1/videos/bilibili/process`；短视频 / 图文平台用 `/v1/transcriptions/{douyin,xhs}`；本地文件用 `/v1/transcriptions/upload` |
+| `POST /api/record/create` | 视频平台用 `/api/v1/videos/bilibili/process`；短视频 / 图文平台用 `/v1/transcriptions/{douyin,xhs}`；本地文件用 `/v1/transcriptions/upload` |
 | `POST /api/record/update` | 使用网页版 https://diting.cc |
 | `POST /api/record/retry` | `POST /api/v1/videos/{video_id}/retry` |
 | `POST /api/record/delete` | `DELETE /api/v1/videos/{task_id}` |
@@ -312,7 +312,7 @@ GET /api/v1/videos
 
 ## Node 脚本
 
-### B 站视频转写
+### 视频平台转写
 
 ```bash
 node scripts/transcribe.js --url "https://www.bilibili.com/video/BV1f6HheYExS"

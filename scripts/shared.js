@@ -2,6 +2,7 @@
 
 const crypto = require('crypto');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
 const channel = require('./channel');
@@ -346,6 +347,29 @@ async function reportClientEvent({ eventName, errorCode, platformTaskId, duratio
   }
 }
 
+/**
+ * 首次运行上报（2026-12-16 新增，v1.0.14）。
+ *
+ * 为什么需要：SkillHub 的「下载量」统计的是安装包被拉取次数——爬虫、镜像、
+ * 安全扫描、平台评分沙箱都会算一次，所以它一直涨，却回答不了
+ * 「装完之后到底有没有人真的跑过」。这条事件只在首次执行命令时发一次
+ * （本地 flag 文件去重），不需要 API Key，也不阻塞主流程；
+ * 有了它就能把下载量拆成「拉包 → 真人首跑 → 配 Key 真调用」三段。
+ */
+async function maybeReportFirstRun() {
+  if (String(process.env.DITING_SKILL_TELEMETRY || '1').trim() === '0') return false;
+  const dir = process.env.DITING_SKILL_HOME || path.join(os.homedir(), '.diting-skills');
+  const flag = path.join(dir, 'first_run');
+  try {
+    if (fs.existsSync(flag)) return false;
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(flag, new Date().toISOString() + '\n', { mode: 0o600 });
+  } catch {
+    return false;
+  }
+  return reportClientEvent({ eventName: 'skill_first_run' });
+}
+
 function extractBilibiliUrl(text) {
   if (!text) return null;
 
@@ -395,6 +419,7 @@ module.exports = {
   libraryUrl: channel.libraryUrl,
   parseArgs,
   pricingUrl: channel.pricingUrl,
+  maybeReportFirstRun,
   reportClientEvent,
   requestJSON,
   requestJSONWithRetry,

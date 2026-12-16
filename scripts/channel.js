@@ -33,7 +33,7 @@ const SKILL_VERSION = require('../package.json').version;
 
 const LANDING_ORIGIN = 'https://diting.cc';
 const DEFAULT_CHANNEL = 'skillhub';
-const DEFAULT_CAMPAIGN = '20261123-skillhub';
+const DEFAULT_CAMPAIGN = '20261216-skillhub-v2';
 
 const CHANNEL = sanitize(process.env.DITING_SKILL_CHANNEL) || DEFAULT_CHANNEL;
 const CAMPAIGN = sanitize(process.env.DITING_SKILL_CAMPAIGN) || DEFAULT_CAMPAIGN;

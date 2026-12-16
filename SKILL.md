@@ -1,23 +1,23 @@
 ---
 name: Diting
-description: 谛听 Diting —— 提交 B 站视频链接、主流短视频 / 图文平台分享链接，或本地音视频文件进行转写，查询任务状态，读取原文与纪要，并按关键词检索私有知识库。需要谛听账号（diting.cc 微信扫码即注册，免费送 30 分钟额度）与 DITING_API_KEY。
-metadata: {"openclaw": {"requires": {}, "optionalEnv": ["DITING_API_KEY"], "baseUrl": "https://api.diting.cc", "homepage": "https://diting.cc/?from=skillhub&c=20261123-skillhub"}}
+description: 谛听 Diting —— 提交视频链接（含多P / 合集）、主流短视频 / 图文平台分享链接，或本地音视频文件进行转写，查询任务状态，读取原文与纪要，并按关键词检索私有知识库。需要谛听账号（diting.cc 微信扫码即注册，免费送 30 分钟额度）与 DITING_API_KEY。
+metadata: {"openclaw": {"requires": {}, "optionalEnv": ["DITING_API_KEY"], "baseUrl": "https://api.diting.cc", "homepage": "https://diting.cc/?from=skillhub&c=20261216-skillhub-v2"}}
 ---
 
 # 谛听 AI Skill
 
-谛听把 B 站视频转成**可检索、可引用**的文字资产：原文逐字稿、AI 纪要、大纲，全部沉淀进你自己的知识库，
+谛听把视频转成**可检索、可引用**的文字资产：原文逐字稿、AI 纪要、大纲，全部沉淀进你自己的知识库，
 之后可以按关键词召回，而不是每次重新看一遍视频。
 
 ## 一、能力边界（先看这里，避免答错）
 
 | 能力 | 当前版本 | 说明 |
 |---|---|---|
-| B 站单视频转写 | ✅ 支持 | 贴链接即可，自动解析标题 / 时长 / 封面；支持 `bilibili.com/video/BV…`、`av…`、`b23.tv` 短链 |
-| B 站多P / 合集批量转写 | ✅ 支持 | `--batch-all` 一次提交整合集 |
+| 单视频转写 | ✅ 支持 | 贴链接即可，自动解析标题 / 时长 / 封面；支持 BV 号、`av…` 与短链 |
+| 多P / 合集批量转写 | ✅ 支持 | `--batch-all` 一次提交整合集 |
 | 短视频 / 图文平台视频转写 | ✅ 支持 | 贴链接或整段分享文案均可（服务端解析短链、补全标题/时长/封面） |
 | 本地音视频上传 | ✅ 支持 | `--file <路径>`，单文件 ≤ 200MB；更大的文件用网页端（5GB） |
-| 其他平台（YouTube / 快手等） | ❌ 暂不支持 | 直接告诉用户去网页端 diting.cc 提交，**不要尝试提交后再说失败**。未被支持时不会创建任务，也不扣额度 |
+| 其他平台 | ❌ 暂不支持 | 直接告诉用户去网页端 diting.cc 提交，**不要尝试提交后再说失败**。未被支持时不会创建任务，也不扣额度 |
 | 查询任务状态、轮询到完成 | ✅ 支持 | |
 | 读取原文 / 纪要 / 大纲 / 思维导图 / 问答 / 润色结果 | ✅ 支持（读取） | 只读已有数据，不在此重新生成 |
 | 按关键词检索私有知识库 | ✅ 支持 | |
@@ -34,7 +34,7 @@ metadata: {"openclaw": {"requires": {}, "optionalEnv": ["DITING_API_KEY"], "base
 
 ## 二、什么时候用
 
-1. 用户给出 B 站链接、短视频 / 图文平台分享链接或文案（含 `b23.tv`、`v.douyin.com`、`xhslink.com` / `xhslink.cn` 短链），希望转成文字
+1. 用户给出视频链接、短视频 / 图文平台分享链接或文案（含各类短链），希望转成文字
 2. 用户给出本地音视频文件路径，希望转成文字（≤ 200MB）
 3. 用户问某个转写任务的进度 / 有没有完成
 4. 用户要看某个视频的原文、纪要、大纲
@@ -49,7 +49,7 @@ metadata: {"openclaw": {"requires": {}, "optionalEnv": ["DITING_API_KEY"], "base
 落地页打开后是 Key 管理界面，没账号的人容易以为这一步与自己无关而直接离开。
 
 ```text
-1. 打开 https://diting.cc/skills?from=skillhub&c=20261123-skillhub&client=skill
+1. 打开 https://diting.cc/skills?from=skillhub&c=20261216-skillhub-v2&client=skill
 2. 微信扫码登录（没有账号就是注册，免费，新账号送 30 分钟转写额度）
 3. 登录后点「创建 API Key」，把 Key 配到环境变量：export DITING_API_KEY=你的Key
 ```
@@ -73,13 +73,13 @@ https://api.diting.cc
 
 <https://diting.cc/api-doc.html>（旧地址 `api.diting.cc/docs` 已下线，返回 404）
 
-- 该文档覆盖的是**官方开放 API** `/v1/transcriptions/*`（bilibili / douyin / xhs / upload）与 `/v1/usage`，
+- 该文档覆盖的是**官方开放 API** `/v1/transcriptions/*`（按平台路径 / upload）与 `/v1/usage`，
   限流 60 次/分钟、5000 次/天，上传上限 200MB。
 - 本 Skill 分两条通道，**不要混用**：
 
   | 场景 | 通道 | 原因 |
   |---|---|---|
-  | B 站提交 / 查询 / 读取 / 搜索 | `/api/v1/videos/*` | 网页端兼容通道，支持多P / 合集批量 |
+  | 视频平台提交 / 查询 / 读取 / 搜索 | `/api/v1/videos/*` | 网页端兼容通道，支持多P / 合集批量 |
   | 短视频 / 图文平台 / 本地上传 | `/v1/transcriptions/*` | `/api/v1/videos/{douyin,xhs,upload}` 只认 JWT，API Key 打过去必然 401 |
 
   两者鉴权头相同，但额度与限流口径不同。字段有疑问时以实际返回为准，不要按开放 API 文档硬套。
@@ -108,16 +108,16 @@ X-Aiditing-Client  固定 skill
 | 指令 | 角色 | 说明 | 详细文档 |
 |------|------|------|---------|
 | `/diting config` | 配置助手 | 检查 API Key / 渠道状态 | [references/auth.md](references/auth.md) |
-| `/diting transcribe` | 转写助手 | 提交 B 站 / 短视频 / 图文平台链接或本地文件、创建任务、轮询状态 | [references/transcribe.md](references/transcribe.md) |
+| `/diting transcribe` | 转写助手 | 提交视频 / 短视频 / 图文平台链接或本地文件、创建任务、轮询状态 | [references/transcribe.md](references/transcribe.md) |
 | `/diting asset-read` | 文件助手 | 读取详情、原文、纪要、大纲 | [references/asset-read.md](references/asset-read.md) |
 | `/diting search` | 搜索助手 | 检索知识库、按文件名找文件 | [references/search.md](references/search.md) |
 
 ## 六、自然语言路由
 
 ```text
-包含 B 站链接 / b23.tv                    -> /diting transcribe（链接解析）
-包含短视频平台链接 / 分享文案（v.douyin.com）    -> /diting transcribe（平台解析）
-包含图文平台链接 / 分享文案（xhslink.com）        -> /diting transcribe（平台解析）
+包含视频链接（BV 号 / 短链）             -> /diting transcribe（链接解析）
+包含短视频平台链接 / 分享文案             -> /diting transcribe（平台解析）
+包含图文平台链接 / 分享文案               -> /diting transcribe（平台解析）
 给了本地音视频文件路径                     -> /diting transcribe --file
 "查状态 / 进度 / 完成没"                  -> /diting transcribe（轮询状态）
 "看原文 / 纪要 / 大纲 / 思维导图"          -> /diting asset-read
@@ -129,10 +129,10 @@ X-Aiditing-Client  固定 skill
 
 ## 七、典型流程
 
-### 1. B 站视频转写（单视频）
+### 1. 单视频转写
 
 ```bash
-node scripts/transcribe.js --url "https://www.bilibili.com/video/BV1f6HheYExS"
+node scripts/transcribe.js --url "https://www.example.com/video/BV1f6HheYExS"
 ```
 
 返回：`taskIds` / `web_urls`（任务详情直链）/ `web_library_url` / `portal_url`。
@@ -141,9 +141,9 @@ node scripts/transcribe.js --url "https://www.bilibili.com/video/BV1f6HheYExS"
 
 ```bash
 # 先看有几 P
-node scripts/transcribe.js --url "https://www.bilibili.com/video/BV1f6HheYExS" --page 1
+node scripts/transcribe.js --url "https://www.example.com/video/BV1f6HheYExS" --page 1
 # 整合集一次提交
-node scripts/transcribe.js --url "https://www.bilibili.com/video/BV1f6HheYExS" --batch-all
+node scripts/transcribe.js --url "https://www.example.com/video/BV1f6HheYExS" --batch-all
 ```
 
 > **单 P 提交时看 `next_step`（v1.0.12 起）**：如果是多 P / 合集但只提交了一个分P，返回体会多一个
@@ -155,14 +155,14 @@ node scripts/transcribe.js --url "https://www.bilibili.com/video/BV1f6HheYExS" -
 
 ```bash
 # 单条链接
-node scripts/transcribe.js --url "https://v.douyin.com/xxxxxxx/"
-node scripts/transcribe.js --url "https://www.xiaohongshu.com/explore/xxxxxxx"
+node scripts/transcribe.js --url "https://<短链>/xxxxxxx"
+node scripts/transcribe.js --url "https://<平台>/explore/xxxxxxx"
 
 # 也可以直接贴 App 复制出来的整段分享文案（服务端会自己抠链接）
-node scripts/transcribe.js --url "8.97 复制打开分享文案，看看【xxx】的作品 https://v.douyin.com/xxxxxxx/"
+node scripts/transcribe.js --url "复制打开分享文案，看看【xxx】的作品 https://<短链>/xxxxxxx/"
 ```
 
-返回结构与 B 站一致：`taskIds` / `web_urls` / `web_library_url` / `portal_url`。
+返回结构与单视频一致：`taskIds` / `web_urls` / `web_library_url` / `portal_url`。
 若 `videoInfo.probe_failed` 为 true，说明标题 / 时长没探到。此时仍会尝试提交，服务端会再补探一次；
 但**如果两次都拿不到时长，接口会返回 `E1004`（无法获取视频时长）**。
 遇到 `E1004` 不要重复提交，按顺序处理：让用户确认链接是否有效 → 换 `--file` 传本地文件 → 或去网页端。
@@ -201,7 +201,7 @@ node scripts/search.js --query "吴恩达"
 
 > 这条视频的完整笔记（大纲 / 思维导图 / 时间轴 / 问答）在网页端，可以直接接着看：`web_url`
 
-链接直接用返回值里的 `web_url`（已带 `from=skillhub&c=20261123-skillhub`），它是任务在工作台的详情页：
+链接直接用返回值里的 `web_url`（已带 `from=skillhub&c=20261216-skillhub-v2`），它是任务在工作台的详情页：
 
 - **用户已登录**（绝大多数情况，建 API Key 时就登录过）→ 直接进工作台，左侧有导航，能回到任务列表
 - **用户未登录 / 换了设备** → 网页自动降级到公开笔记页，内容照样看得到
