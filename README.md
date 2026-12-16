@@ -97,6 +97,29 @@ tar -xzf diting-skills.tar.gz && cd diting-ai-skills-main
 node bin/diting.js --help
 ```
 
+### 方式 4：其它 Agent 渠道（Claude Code / Cursor / OpenClaw / GitHub）
+
+每个渠道带自己的渠道标识，按渠道可复制的提示词见 `AGENT_INSTALL_PROMPT.md`。统一形式：
+
+```bash
+DITING_SKILL_CHANNEL=<渠道> DITING_SKILL_CAMPAIGN=<活动> \
+  curl -sSL https://raw.githubusercontent.com/DiTingAI/diting-ai-skills/main/install.sh | bash
+```
+
+| 渠道 | `DITING_SKILL_CHANNEL` | 活动 `c` | 落地页 |
+|---|---|---|---|
+| SkillHub | `skillhub` | `20261216-skillhub-v2` | `https://diting.cc/skills?from=skillhub&c=20261216-skillhub-v2&client=skill` |
+| Claude Code | `claude-code` | `20261216-claude-code` | `https://diting.cc/skills?from=claude-code&c=20261216-claude-code&client=skill` |
+| Cursor | `cursor` | `20261216-cursor` | `https://diting.cc/skills?from=cursor&c=20261216-cursor&client=skill` |
+| OpenClaw | `openclaw` | `20261216-openclaw` | `https://diting.cc/skills?from=openclaw&c=20261216-openclaw&client=skill` |
+| GitHub 直装 | `github` | `20261216-github` | `https://diting.cc/skills?from=github&c=20261216-github&client=skill` |
+
+> 渠道变量要同时写进 shell 配置（`export DITING_SKILL_CHANNEL=<渠道>`）并保持到后续命令，
+> 否则 CLI 会回落到默认的 `skillhub`，渠道归因会算错。
+>
+> Claude Code 用户可再建一个软链，让 Claude Code 原生发现这个 Skill：
+> `mkdir -p ~/.claude/skills && ln -sfn ~/.diting-skills ~/.claude/skills/diting`
+
 > 脚本只用 Node 内置 `fetch`，**不需要 `npm install`**。需要 Node.js 18+。
 
 ---

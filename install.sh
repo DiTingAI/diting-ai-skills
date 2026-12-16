@@ -19,7 +19,7 @@ REPO="DiTingAI/diting-ai-skills"
 REF="${DITING_SKILL_REF:-main}"
 INSTALL_DIR="${DITING_SKILL_HOME:-$HOME/.diting-skills}"
 CHANNEL="${DITING_SKILL_CHANNEL:-skillhub}"
-CAMPAIGN="${DITING_SKILL_CAMPAIGN:-20261123-skillhub}"
+CAMPAIGN="${DITING_SKILL_CAMPAIGN:-20261216-skillhub-v2}"
 TARBALL_URL="https://codeload.github.com/${REPO}/tar.gz/refs/heads/${REF}"
 API_KEY_URL="https://diting.cc/skills?from=${CHANNEL}&c=${CAMPAIGN}&client=skill"
 

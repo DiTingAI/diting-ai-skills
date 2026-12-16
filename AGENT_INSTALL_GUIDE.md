@@ -6,7 +6,7 @@
 ## 一、装什么
 
 谛听 AI Skills 是一个**纯 Node 脚本包**（`bin/` + `scripts/` + `references/`），
-调用 `https://api.diting.cc` 完成 B 站 / 抖音 / 小红书视频与本地音视频的转写，以及知识库检索。
+调用 `https://api.diting.cc` 完成视频 / 短视频 / 图文平台链接与本地音视频的转写，以及知识库检索。
 
 - 前置：Node.js **18+**（用到内置 `fetch`）
 - 依赖：**零**（不需要 `npm install`）
@@ -29,7 +29,7 @@ node bin/diting.js --help
 
 ## 三、Agent 侧要做的三件事
 
-1. **要 Key**：把 <https://diting.cc/skills?from=skillhub&c=20261123-skillhub&client=skill> 给用户，
+1. **要 Key**：把带渠道参数的落地链接（`https://diting.cc/skills?from=<渠道>&c=<活动>&client=skill`，各渠道取值见 `AGENT_INSTALL_PROMPT.md` 第五节）给用户，
    让用户登录后创建并粘贴回来。
    谛听需要账号，没有匿名 Key：用户说「我没有账号」时，明确告诉他这个链接**微信扫码即注册**
    （免费，新账号送 30 分钟转写额度），登录后页面上就是「新建 API Key」——
@@ -57,7 +57,7 @@ node bin/diting.js --help
 
 ```bash
 node -v                                   # 是否 ≥ 18
-diting --version                          # 是否 1.0.4
+diting --version                          # 是否 1.0.14
 diting config                             # Key / 渠道 / visitor_id
 curl -s -o /dev/null -w '%{http_code}\n' https://api.diting.cc/api/v1/videos  # 401 = 网络与路由正常
 ```
