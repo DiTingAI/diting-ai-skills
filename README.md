@@ -1,6 +1,6 @@
 # 谛听 AI Skills（Diting Skill）
 
-[![Version](https://img.shields.io/badge/version-1.0.14-green.svg)]()
+[![Version](https://img.shields.io/badge/version-1.0.15-green.svg)]()
 [![License: MIT-0](https://img.shields.io/badge/License-MIT--0-blue.svg)](https://opensource.org/licenses/MIT-0)
 [![Node](https://img.shields.io/badge/Node.js-18%2B-lightgrey.svg)]()
 [![GitHub Stars](https://img.shields.io/github/stars/DiTingAI/diting-ai-skills?style=social)](https://github.com/DiTingAI/diting-ai-skills)
@@ -59,9 +59,9 @@ echo 'export DITING_API_KEY=你的Key' >> ~/.zshrc && source ~/.zshrc
 ### 3. 跑第一条命令
 
 ```bash
-diting transcribe --url "https://www.example.com/video/BV1f6HheYExS"
+diting transcribe --url "https://www.bilibili.com/video/BV1f6HheYExS"
 diting config        # 自查：Key 脱敏状态、渠道、base URL
-diting --version     # 1.0.14 (channel=skillhub)
+diting --version     # 1.0.15 (channel=skillhub)
 ```
 
 > **跑不通？九成是这三条**：
@@ -128,13 +128,13 @@ DITING_SKILL_CHANNEL=<渠道> DITING_SKILL_CAMPAIGN=<活动> \
 
 ```bash
 # 单视频转写
-node scripts/transcribe.js --url "https://www.example.com/video/BV1f6HheYExS"
+node scripts/transcribe.js --url "https://www.bilibili.com/video/BV1f6HheYExS"
 
 # 看合集有几 P（默认第 1P）
-node scripts/transcribe.js --url "https://www.example.com/video/BV1f6HheYExS" --page 2
+node scripts/transcribe.js --url "https://www.bilibili.com/video/BV1f6HheYExS" --page 2
 
 # 整合集一次性提交
-node scripts/transcribe.js --url "https://www.example.com/video/BV1f6HheYExS" --batch-all
+node scripts/transcribe.js --url "https://www.bilibili.com/video/BV1f6HheYExS" --batch-all
 
 # 短视频 / 图文平台（贴链接或整段分享文案都行）
 node scripts/transcribe.js --url "https://<短链>/xxxxxxx"
@@ -153,10 +153,9 @@ node scripts/asset_read.js --task-id 8f3a2b1c-6d4e-4f5a-9b8c-7d6e5f4a3b2c --type
 # 知识库检索
 node scripts/search.js --query "吴恩达"
 
-# 视频列表 / 重试 / 删除
+# 视频列表 / 重试
 node scripts/transcribe.js --list --page 1 --page_size 10
 node scripts/transcribe.js --video-id <id> --retry
-node scripts/transcribe.js --video-id <id> --delete
 ```
 
 完整指令表与自然语言路由见 [SKILL.md](SKILL.md)。
@@ -221,7 +220,7 @@ export PATH="$HOME/.diting-skills:$PATH"
 
 ## 九、版本
 
-- **当前版本**：v1.0.14（2026-12-16）
+- **当前版本**：v1.0.15（2026-12-16）
 - **变更历史**：[CHANGELOG.md](CHANGELOG.md)
 - 本版重点：转写与读取结果新增**免登录笔记页直链** `web_url` / `web_urls`，把用户接回网页端
   （完整笔记、思维导图、时间轴、跨视频检索只在网页端）。上一版 1.0.6 修复了搜索误判、

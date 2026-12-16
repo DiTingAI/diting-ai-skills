@@ -91,7 +91,6 @@ async function main() {
   console.error(`\n请使用网页版进行这些操作：${buildAttributedUrl('/home', { client: 'skill' })}`);
   console.error('\n可用的功能:');
   console.error('  --retry --id <id>     重试视频处理');
-  console.error('  --delete --id <id>    删除视频');
   process.exit(1);
 }
 

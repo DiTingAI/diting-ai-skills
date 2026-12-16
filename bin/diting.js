@@ -87,7 +87,7 @@ const commandMap = {
     // 其他更新操作（rename, move, update-tags, update-folder）的 API 不存在，请用网页端
     // 链接必须带渠道归因参数（AGENTS.md 第八节），否则这条兜底提示也是不可归因的流量
     throw new Error(
-      `该更新功能暂不可用。可用功能: --retry, --delete。其他更新操作请使用网页版：${buildAttributedUrl('/home', { client: 'skill' })}`
+      `该更新功能暂不可用。命令行可用 --retry；删除 / 重命名 / 标签 / 文件夹等操作请使用网页版：${buildAttributedUrl('/home', { client: 'skill' })}`
     );
   }
 };
@@ -116,8 +116,7 @@ Transcribe Options:
   --summary      Generate AI summary
   --retry        Retry failed task
   --list         List all videos
-  --video-id     Video ID for operations
-  --delete       Delete video (web login only; API Key cannot call DELETE)
+  --video-id     Video ID for operations（删除仅网页端支持，命令行不可用）
 
 Asset-Read Options:
   --task-id      Task ID（与 --video-id 等价，二者任一即可）
@@ -142,12 +141,11 @@ Search Options:
 
 Update Options:
   --id           Record ID
-  --retry        Retry record
-  --delete       Delete record
+  --retry        Retry record（删除仅网页端支持）
 
 Examples:
   # 视频转写
-  diting transcribe --url "https://www.example.com/video/BV1f6HheYExS"
+  diting transcribe --url "https://www.bilibili.com/video/BV1f6HheYExS"
 
   # 短视频 / 图文平台（可直接贴 App 复制出来的整段分享文案）
   diting transcribe --url "https://<short-link>/xxxxxxx"
@@ -170,9 +168,8 @@ Examples:
   # 知识库搜索
   diting search --query "吴恩达"
 
-  # 重试/删除记录
+  # 重试记录（删除请用网页端）
   diting update --id 8f3a2b1c-6d4e-4f5a-9b8c-7d6e5f4a3b2c --retry
-  diting update --id 8f3a2b1c-6d4e-4f5a-9b8c-7d6e5f4a3b2c --delete
 
 Environment:
   DITING_API_KEY          Required. 获取地址: ${apiKeyUrl()}

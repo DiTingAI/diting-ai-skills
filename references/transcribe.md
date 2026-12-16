@@ -132,7 +132,7 @@ POST /api/v1/videos/summary
 
 > **注意**: 调用此接口会消耗租户的 AI 摘要配额，配额不足时返回 402 错误。
 
-### 删除视频
+### 删除视频（不支持，仅网页端）
 
 ```text
 DELETE /api/v1/videos/{task_id}
@@ -343,11 +343,9 @@ node scripts/transcribe.js --task-id 8f3a2b1c-6d4e-4f5a-9b8c-7d6e5f4a3b2c --poll
 node scripts/transcribe.js --video-id <video_id> --retry
 ```
 
-### 删除视频
+### 删除视频（不支持，仅网页端）
 
-```bash
-node scripts/transcribe.js --video-id <video_id> --delete
-```
+> `--delete` 用 API Key 调用会返回 401（该路由只认网页登录态），请引导用户去网页端删除。
 
 ### 生成摘要
 

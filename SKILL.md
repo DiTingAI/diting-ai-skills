@@ -132,7 +132,7 @@ X-Aiditing-Client  固定 skill
 ### 1. 单视频转写
 
 ```bash
-node scripts/transcribe.js --url "https://www.example.com/video/BV1f6HheYExS"
+node scripts/transcribe.js --url "https://www.bilibili.com/video/BV1f6HheYExS"
 ```
 
 返回：`taskIds` / `web_urls`（任务详情直链）/ `web_library_url` / `portal_url`。
@@ -141,9 +141,9 @@ node scripts/transcribe.js --url "https://www.example.com/video/BV1f6HheYExS"
 
 ```bash
 # 先看有几 P
-node scripts/transcribe.js --url "https://www.example.com/video/BV1f6HheYExS" --page 1
+node scripts/transcribe.js --url "https://www.bilibili.com/video/BV1f6HheYExS" --page 1
 # 整合集一次提交
-node scripts/transcribe.js --url "https://www.example.com/video/BV1f6HheYExS" --batch-all
+node scripts/transcribe.js --url "https://www.bilibili.com/video/BV1f6HheYExS" --batch-all
 ```
 
 > **单 P 提交时看 `next_step`（v1.0.12 起）**：如果是多 P / 合集但只提交了一个分P，返回体会多一个
@@ -242,7 +242,15 @@ node scripts/search.js --query "吴恩达"
 所以只在「用户自己的任务」场景给出；用户若问「这链接别人能看到吗」，如实回答：
 登录状态下只有他自己能看，把链接发给别人对方也能打开。
 
-## 九、常见错误处理
+## 九、常见问题与错误处理
+
+**常见问题**
+
+- **我没有 API Key**：见第三节，先微信扫码注册再创建 Key；不要反复重试接口。
+- **支持哪些输入**：视频链接（含多P / 合集）、短视频 / 图文平台分享链接或整段分享文案、本地音视频文件（≤ 200MB）。其他平台请引导去网页端提交，**不会创建任务、不扣额度**。
+- **删除 / 重命名 / 打标签 / 生成大纲导图**：命令行不支持，请引导用户去网页端（`portal_url` / `web_url`）操作。
+- **要等多久**：取决于视频时长、网络与当前队列，不要向用户承诺分钟数；用 `--poll` 轮询到完成，或提交后告诉用户稍后查状态。
+- **会扣多少额度**：在「音频提取完成」之后才扣；链接非法 / 平台不支持 / 解析失败都不扣，失败任务已扣时长会自动退还。
 
 | 场景 | 处理方式 |
 |------|---------|
@@ -256,7 +264,7 @@ node scripts/search.js --query "吴恩达"
 
 ## 十、脚本入口
 
-- `scripts/transcribe.js` — 提交 / 轮询 / 摘要 / 列表 / 重试 / 删除
+- `scripts/transcribe.js` — 提交 / 轮询 / 摘要 / 列表 / 重试（删除仅网页端支持）
 - `scripts/asset_read.js` — 读取详情、原文、纪要、大纲、思维导图、问答
 - `scripts/search.js` — 知识库检索、API Key 管理
 - `scripts/channel.js` — 渠道归因与埋点头（内部模块，不直接调用）
