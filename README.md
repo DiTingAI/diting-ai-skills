@@ -1,6 +1,6 @@
 # 谛听 AI Skills（Diting Skill）
 
-[![Version](https://img.shields.io/badge/version-1.0.15-green.svg)]()
+[![Version](https://img.shields.io/badge/version-1.0.16-green.svg)]()
 [![License: MIT-0](https://img.shields.io/badge/License-MIT--0-blue.svg)](https://opensource.org/licenses/MIT-0)
 [![Node](https://img.shields.io/badge/Node.js-18%2B-lightgrey.svg)]()
 [![GitHub Stars](https://img.shields.io/github/stars/DiTingAI/diting-ai-skills?style=social)](https://github.com/DiTingAI/diting-ai-skills)
@@ -73,7 +73,7 @@ echo 'export DITING_API_KEY=你的Key' >> ~/.zshrc && source ~/.zshrc
 ```bash
 diting transcribe --url "https://www.bilibili.com/video/BV1f6HheYExS"
 diting config        # 自查：Key 脱敏状态、渠道、base URL
-diting --version     # 1.0.15 (channel=skillhub)
+diting --version     # 1.0.16 (channel=skillhub)
 ```
 
 > **跑不通？九成是这三条**：
@@ -243,11 +243,9 @@ export PATH="$HOME/.diting-skills:$PATH"
 
 ## 九、版本
 
-- **当前版本**：v1.0.15（2026-12-16）
+- **当前版本**：v1.0.16（2026-12-16）
 - **变更历史**：[CHANGELOG.md](CHANGELOG.md)
-- 本版重点：转写与读取结果新增**免登录笔记页直链** `web_url` / `web_urls`，把用户接回网页端
-  （完整笔记、思维导图、时间轴、跨视频检索只在网页端）。上一版 1.0.6 修复了搜索误判、
-  `asset-read --type`、请求真实超时等问题。
+- 本版重点（1.0.16）：纯文档与上架描述校准，统一额度表述为「每月 30 分钟免费额度，5 分钟以内短视频不扣时长」，补充 `npx skills` 安装方式与英文概览；命令行用法、返回字段与功能与 1.0.15 一致，已配置 DITING_API_KEY 的用户无需操作。
 
 ## 十、支持
 
