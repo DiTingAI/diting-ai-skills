@@ -1,65 +1,53 @@
-# GitHub Pages 配置文件
-# 用于 diting-ai-skills 项目的文档站点
+# GitHub Pages 配置文件 — diting-ai-skills 文档站
+title: "谛听 AI Skills 文档｜Diting AI Skills"
+description: "谛听AI 官方 Agent Skill / CLI 文档：在 Claude Code、Cursor、OpenClaw、WorkBuddy、Codex 等 Agent 里把 B站视频、多P合集、短视频分享链接或本地音视频转成逐字稿与 AI 纪要，并检索私有知识库。"
+baseurl: "/diting-ai-skills"
+url: "https://ditingai.github.io"
+repository: "DiTingAI/diting-ai-skills"
+lang: zh-CN
 
-title: "Diting AI Skills"
-description: "Official documentation for Diting AI Skills - AI-powered video transcription and knowledge management tools"
-baseurl: "/diting-ai-skills" # 对于项目页面，需要仓库名称
-url: "https://ditingai.github.io" # GitHub 用户名
-
-# 构建设置
 markdown: kramdown
 highlighter: rouge
 permalink: pretty
 
-# 主题设置
 theme: jekyll-theme-cayman
 
-# 插件（GitHub Pages 支持的插件）
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
   - jekyll-feed
 
-# SEO 配置
 author:
-  name: "Diting AI"
+  name: "谛听AI（diting.cc）"
   email: "support@diting.cc"
 
-# 社交链接
 social:
-  github: diting-ai
-  twitter: diting_ai
+  github: DiTingAI
 
-# 导航
 navigation:
-  - title: "Home"
-    url: /
-  - title: "Getting Started"
-    url: /guides/quick-start
-  - title: "API Reference"
-    url: /api/cli-commands
-  - title: "FAQ"
-    url: /faq/common-issues
+  - title: "文档首页"
+    url: /diting-ai-skills/
+  - title: "快速开始"
+    url: /diting-ai-skills/guides/quick-start
+  - title: "基础用法"
+    url: /diting-ai-skills/guides/basic-usage
   - title: "GitHub"
-    url: https://github.com/diting-ai/diting-ai-skills
+    url: https://github.com/DiTingAI/diting-ai-skills
 
-# 排除文件
 exclude:
   - Gemfile
   - Gemfile.lock
   - node_modules/
-  - vendor/bundle/
-  - vendor/cache/
-  - vendor/gems/
-  - vendor/ruby/
+  - vendor/
+  - ".DS_Store"
 
-# 包含文件
 include:
   - "_*.yml"
   - "*.md"
   - "*.html"
+  - "llms.txt"
+  - "robots.txt"
 
-# 默认值
 defaults:
   - scope:
       path: ""
@@ -79,29 +67,3 @@ defaults:
     values:
       layout: "api"
       permalink: "/api/:basename"
-  - scope:
-      path: "faq"
-      type: "pages"
-    values:
-      layout: "faq"
-      permalink: "/faq/:basename"
-
-# 自定义变量
-repository: "diting-ai/diting-ai-skills"
-version: "1.0.1"
-last_updated: "2026-07-06"
-
-# 搜索配置
-search: true
-
-# 评论系统（可选）
-# comments:
-#   provider: "giscus"
-#   repo: "diting-ai/diting-ai-skills"
-#   repo-id: "R_kgDOLp1234"
-#   category: "Announcements"
-#   category-id: "DIC_kwDOLp1234"
-#   mapping: "pathname"
-#   reactions-enabled: "1"
-#   emit-metadata: "0"
-#   theme: "light"

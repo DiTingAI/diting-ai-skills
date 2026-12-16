@@ -1,0 +1,41 @@
+# 谛听 AI Skills（Diting AI Skills）
+
+> 谛听AI（diting.cc）官方 Agent Skill / CLI：在 Claude Code、Cursor、OpenClaw、WorkBuddy、Codex 等可执行 shell 命令的 Agent 里，把 B站视频、多P合集、短视频/图文平台分享链接或本地音视频转成逐字稿与 AI 纪要，并检索私有知识库。
+
+## 文档
+
+- 文档首页：https://ditingai.github.io/diting-ai-skills/
+- 快速开始：https://ditingai.github.io/diting-ai-skills/guides/quick-start
+- 基础用法：https://ditingai.github.io/diting-ai-skills/guides/basic-usage
+- GitHub 仓库：https://github.com/DiTingAI/diting-ai-skills
+
+## 核心能力
+
+- B站视频链接（BV / av / b23.tv 短链、多P合集）转写
+- 多P / 合集批量转写（`--batch-all`）
+- 短视频 / 图文平台分享链接或整段分享文案
+- 本地音视频（`--file`，CLI 单文件 ≤200MB；网页端支持 5GB）
+- 读取原文 / AI 纪要 / 大纲 / 思维导图 / 问答 / 润色（只读）
+- 私有知识库按关键词检索、视频列表、任务重试
+- Node.js 18+，使用内置 fetch，无需 npm install
+
+## 快速开始
+
+1. 在 https://diting.cc/skills?from=github&c=20261216-github-skills&client=skill 微信扫码登录并创建 API Key（每月 30 分钟免费额度，5 分钟以内短视频不扣时长）
+2. 安装：`curl -sSL https://raw.githubusercontent.com/DiTingAI/diting-ai-skills/main/install.sh | bash`
+3. `export DITING_API_KEY=你的Key`
+4. `diting transcribe --url "https://www.bilibili.com/video/BV1f6HheYExS"`
+
+## 不支持的场景
+
+- 其他视频平台（YouTube 等）——请用网页端 diting.cc
+- 删除视频、重命名 / 标签 / 文件夹管理——请用网页端
+- 重新生成大纲 / 思维导图 / 问答 / 润色——网页端生成后本 Skill 可读取
+
+## 与谛听AI 的关系
+
+本仓库是谛听AI（diting.cc）的 Agent 接入层。视频转文字只是入口；完整的合集知识提取（模块 → 知识点 → 单集索引）、自测（考一下）、我的三句话、复习这集 / 整套复习（闪卡）在网页端完成。
+
+## 更新
+
+本文件最后更新于 2026 年 12 月 16 日。

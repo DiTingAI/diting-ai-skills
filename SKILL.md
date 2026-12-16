@@ -1,6 +1,6 @@
 ---
 name: Diting
-description: 谛听 Diting —— 提交视频链接（含多P / 合集）、主流短视频 / 图文平台分享链接，或本地音视频文件进行转写，查询任务状态，读取原文与纪要，并按关键词检索私有知识库。需要谛听账号（diting.cc 微信扫码即注册，免费送 30 分钟额度）与 DITING_API_KEY。
+description: 谛听 Diting —— 提交视频链接（含多P / 合集）、主流短视频 / 图文平台分享链接，或本地音视频文件进行转写，查询任务状态，读取原文与纪要，并按关键词检索私有知识库。需要谛听账号（diting.cc 微信扫码即注册，每月 30 分钟免费额度，5 分钟以内短视频不扣时长）与 DITING_API_KEY。
 metadata: {"openclaw": {"requires": {}, "optionalEnv": ["DITING_API_KEY"], "baseUrl": "https://api.diting.cc", "homepage": "https://diting.cc/?from=skillhub&c=20261216-skillhub-v2"}}
 ---
 
@@ -50,7 +50,7 @@ metadata: {"openclaw": {"requires": {}, "optionalEnv": ["DITING_API_KEY"], "base
 
 ```text
 1. 打开 https://diting.cc/skills?from=skillhub&c=20261216-skillhub-v2&client=skill
-2. 微信扫码登录（没有账号就是注册，免费，新账号送 30 分钟转写额度）
+2. 微信扫码登录（没有账号就是注册，每月 30 分钟免费额度，5 分钟以内短视频不扣时长）
 3. 登录后点「创建 API Key」，把 Key 配到环境变量：export DITING_API_KEY=你的Key
 ```
 

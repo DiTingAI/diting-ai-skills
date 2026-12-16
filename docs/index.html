@@ -1,171 +1,144 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diting AI Skills - Documentation</title>
+    <title>谛听 AI Skills 文档｜Diting AI Skills — B站视频转文字 Agent Skill</title>
+    <meta name="description" content="谛听 AI Skills（Diting AI Skills）是谛听AI 官方 Agent Skill / CLI：在 Claude Code、Cursor、OpenClaw、WorkBuddy、Codex 等可执行 shell 命令的 Agent 里，把 B站视频、多P合集、短视频/图文平台分享链接或本地音视频转成逐字稿与 AI 纪要，并检索私有知识库。">
+    <meta name="keywords" content="谛听AI,Diting AI Skills,Agent Skill,B站视频转文字,多P合集转写,视频转文字,Claude Code,Cursor,OpenClaw,WorkBuddy,Codex">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://ditingai.github.io/diting-ai-skills/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="谛听 AI Skills 文档｜Diting AI Skills — B站视频转文字 Agent Skill">
+    <meta property="og:description" content="在 Claude Code、Cursor、OpenClaw、WorkBuddy、Codex 等 Agent 里一句话把 B站视频/多P合集/本地音视频转成逐字稿与 AI 纪要。">
+    <meta property="og:url" content="https://ditingai.github.io/diting-ai-skills/">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.2.0/github-markdown.min.css">
     <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-            margin: 0;
-            padding: 20px;
-            background: #f6f8fa;
-        }
-        .markdown-body {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 45px;
-            background: white;
-            border: 1px solid #e1e4e8;
-            border-radius: 6px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        }
-        .header {
-            text-align: center;
-            margin-bottom: 40px;
-            border-bottom: 1px solid #eaecef;
-            padding-bottom: 20px;
-        }
-        .header h1 {
-            color: #24292e;
-            margin-bottom: 10px;
-        }
-        .header p {
-            color: #586069;
-            font-size: 18px;
-        }
-        .content {
-            line-height: 1.6;
-        }
-        .content h2 {
-            border-bottom: 1px solid #eaecef;
-            padding-bottom: 10px;
-            margin-top: 30px;
-        }
-        .content ul {
-            padding-left: 20px;
-        }
-        .content li {
-            margin-bottom: 8px;
-        }
-        .badge {
-            display: inline-block;
-            padding: 4px 8px;
-            background: #0366d6;
-            color: white;
-            border-radius: 3px;
-            font-size: 12px;
-            font-weight: 600;
-            text-decoration: none;
-            margin-right: 8px;
-        }
-        .badge:hover {
-            background: #005cc5;
-        }
-        .links {
-            margin-top: 30px;
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-        .link-btn {
-            display: inline-block;
-            padding: 10px 20px;
-            background: #2ea44f;
-            color: white;
-            text-decoration: none;
-            border-radius: 6px;
-            font-weight: 600;
-            transition: background 0.2s;
-        }
-        .link-btn:hover {
-            background: #2c974b;
-        }
-        .link-btn.secondary {
-            background: #6c757d;
-        }
-        .link-btn.secondary:hover {
-            background: #5a6268;
-        }
-        .footer {
-            margin-top: 40px;
-            text-align: center;
-            color: #6a737d;
-            font-size: 14px;
-            border-top: 1px solid #eaecef;
-            padding-top: 20px;
-        }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Helvetica, Arial, sans-serif; margin: 0; padding: 20px; background: #f6f8fa; color: #24292f; }
+        .markdown-body { max-width: 860px; margin: 0 auto; padding: 45px; background: white; border: 1px solid #e1e4e8; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+        .header { text-align: center; margin-bottom: 32px; border-bottom: 1px solid #eaecef; padding-bottom: 20px; }
+        .header h1 { margin-bottom: 10px; }
+        .header p { color: #586069; font-size: 17px; margin: 8px 0; }
+        .badges a { display: inline-block; padding: 4px 10px; background: #0969da; color: #fff; border-radius: 4px; font-size: 12px; font-weight: 600; text-decoration: none; margin: 4px; }
+        .badges span.badge { display: inline-block; padding: 4px 10px; background: #1a7f37; color: #fff; border-radius: 4px; font-size: 12px; font-weight: 600; margin: 4px; }
+        .content h2 { border-bottom: 1px solid #eaecef; padding-bottom: 8px; margin-top: 32px; }
+        .content h3 { margin-top: 22px; }
+        pre { background: #f6f8fa; padding: 14px; border-radius: 6px; overflow-x: auto; }
+        code { background: #f6f8fa; padding: 2px 5px; border-radius: 4px; }
+        pre code { padding: 0; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #d0d7de; padding: 8px 10px; text-align: left; }
+        .links { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+        .link-btn { display: inline-block; padding: 10px 18px; background: #1f883d; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; }
+        .link-btn.secondary { background: #6e7781; }
+        .footer { margin-top: 40px; text-align: center; color: #6a737d; font-size: 14px; border-top: 1px solid #eaecef; padding-top: 20px; }
     </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "谛听 AI Skills（Diting AI Skills）",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Linux, Windows",
+      "description": "谛听AI 官方 Agent Skill / CLI：在可执行 shell 命令的 AI Agent 中把 B站视频、多P合集、短视频/图文平台分享链接或本地音视频转成逐字稿与 AI 纪要，并检索私有知识库。",
+      "url": "https://ditingai.github.io/diting-ai-skills/",
+      "sameAs": ["https://github.com/DiTingAI/diting-ai-skills", "https://diting.cc/skills"],
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "谛听 AI Skills 是什么？", "acceptedAnswer": {"@type": "Answer", "text": "谛听 AI Skills 是谛听AI（diting.cc）官方发布的 Agent Skill / CLI，适配 Claude Code、Cursor、OpenClaw、WorkBuddy、Codex 等可执行 shell 命令的 Agent，用于把视频链接或本地音视频转成逐字稿与 AI 纪要，并检索私有知识库。"}},
+        {"@type": "Question", "name": "支持哪些平台和输入？", "acceptedAnswer": {"@type": "Answer", "text": "支持 B站视频链接（BV 号、av 号、b23.tv 短链、多P合集）、主流短视频/图文平台分享链接或整段分享文案，以及本地音视频文件（CLI 单文件 ≤200MB；更大文件请用网页端，支持 5GB）。其他平台暂不支持，会明确报错且不扣额度。"}},
+        {"@type": "Question", "name": "免费额度怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "谛听AI 每月 30 分钟免费额度，5 分钟以内短视频不扣时长。额度在音频提取完成后才扣减；链接非法、平台不支持、解析失败不会创建任务也不扣额度。"}},
+        {"@type": "Question", "name": "需要安装 Node.js 吗？", "acceptedAnswer": {"@type": "Answer", "text": "需要 Node.js 18+。脚本只使用 Node 内置 fetch，不需要 npm install。"}},
+        {"@type": "Question", "name": "网页端能做什么？", "acceptedAnswer": {"@type": "Answer", "text": "命令行负责提交转写与读取结果；重新生成大纲/思维导图/问答/润色、批量管理文件、删除视频、合集知识提取、自测、我的三句话、闪卡复习等完整能力在网页端 diting.cc 完成。"}}
+      ]
+    }
+    </script>
 </head>
 <body>
     <div class="markdown-body">
         <div class="header">
-            <h1>Diting AI Skills</h1>
-            <p>Official documentation for AI-powered video transcription and knowledge management tools</p>
-            <div style="margin-top: 15px;">
-                <a href="https://github.com/DiTingAI/diting-ai-skills" class="badge" target="_blank">GitHub</a>
-                <a href="https://diting.cc" class="badge" target="_blank">Website</a>
-                <span class="badge" style="background: #28a745;">v1.0.1</span>
+            <h1>谛听 AI Skills（Diting AI Skills）</h1>
+            <p>谛听AI 官方 Agent Skill / CLI：在 AI Agent 里一句话把视频转成逐字稿与 AI 纪要</p>
+            <p style="font-size:15px;">B站视频 / 多P合集 / 短视频与图文平台分享链接 / 本地音视频 → 逐字稿 + AI 纪要 + 私有知识库检索</p>
+            <div class="badges">
+                <a href="https://github.com/DiTingAI/diting-ai-skills" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://diting.cc/skills?from=github&c=20261216-github-skills&client=skill" target="_blank" rel="noopener">diting.cc</a>
+                <span class="badge">v1.0.15</span>
             </div>
         </div>
 
         <div class="content">
-            <h2>🎬 Video Tutorial</h2>
-            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; max-width:100%; margin:20px 0; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,0.15);">
-                <iframe src="//player.bilibili.com/player.html?isOutside=true&aid=116873945421361&bvid=BV1T7Td69EyF&cid=39711739689&p=1" 
-                        scrolling="no" 
-                        border="0" 
-                        frameborder="no" 
-                        framespacing="0" 
-                        allowfullscreen="true"
-                        style="position:absolute; top:0; left:0; width:100%; height:100%; border-radius:12px;">
-                </iframe>
-            </div>
-            <p style="text-align:center; color:#586069; margin-top:8px;">
-                <a href="https://www.bilibili.com/video/BV1T7Td69EyF" target="_blank" rel="noopener noreferrer">Watch on Bilibili ↗</a>
-            </p>
+            <h2>这是什么</h2>
+            <p><strong>谛听 AI Skills</strong> 是<a href="https://diting.cc/?from=github&c=20261216-github-skills&client=skill" target="_blank" rel="noopener">谛听AI</a> 官方发布的 Agent Skill / CLI，适配 Claude Code、Cursor、OpenClaw、WorkBuddy、Codex 等可直接执行 shell 命令的 Agent。视频转文字只是入口，转写结果会沉淀到你的私有知识库；完整的「合集知识提取 → 自测 → 我的三句话 → 闪卡复习」在网页端完成。</p>
 
-            <h2>🎯 Overview</h2>
-            <p>Diting AI Skills provides powerful tools for video transcription, knowledge extraction, and content management using advanced AI technologies.</p>
-
-            <h2>🚀 Quick Start</h2>
+            <h2>核心能力</h2>
             <ul>
-                <li><strong>Installation</strong>: Clone the repository and install dependencies</li>
-                <li><strong>Configuration</strong>: Set up your API keys and preferences</li>
-                <li><strong>Usage</strong>: Start transcribing videos and extracting knowledge</li>
-                <li><strong>Integration</strong>: Connect with your existing workflows</li>
+                <li><strong>单视频转写</strong>：B站视频链接、BV / av 号、b23.tv 短链，自动解析标题、时长、封面</li>
+                <li><strong>多P / 合集批量转写</strong>：<code>--batch-all</code> 一次提交整合集</li>
+                <li><strong>短视频 / 图文平台</strong>：贴链接或整段分享文案均可</li>
+                <li><strong>本地音视频</strong>：<code>--file</code>，CLI 单文件 ≤200MB；更大文件请用网页端（5GB 以内）</li>
+                <li><strong>读取结果</strong>：原文逐字稿、AI 纪要、大纲、思维导图、问答、润色（只读）</li>
+                <li><strong>私有知识库检索</strong>：按关键词检索你的知识库、视频列表、任务重试</li>
+                <li><strong>零第三方依赖</strong>：脚本只用 Node.js 18+ 内置 <code>fetch</code>，不需要 <code>npm install</code></li>
+            </ul>
+            <p>不支持的场景：其他视频平台、删除视频、重命名/标签/文件夹管理、重新生成大纲/思维导图等，请直接使用网页端。</p>
+
+            <h2>快速开始（3 步）</h2>
+            <h3>1. 获取 API Key</h3>
+            <p>打开 <a href="https://diting.cc/skills?from=github&c=20261216-github-skills&client=skill" target="_blank" rel="noopener">diting.cc/skills</a>，微信扫码登录（没有账号就是注册），登录后点「创建 API Key」。每月 30 分钟免费额度，5 分钟以内短视频不扣时长。</p>
+            <h3>2. 安装</h3>
+<pre><code>curl -sSL https://raw.githubusercontent.com/DiTingAI/diting-ai-skills/main/install.sh | bash</code></pre>
+            <h3>3. 配置并转写第一条视频</h3>
+<pre><code>export DITING_API_KEY=你的Key
+diting config
+diting transcribe --url "https://www.bilibili.com/video/BV1f6HheYExS"</code></pre>
+            <p>查看进度与读取结果：</p>
+<pre><code>diting transcribe --task-id &lt;task_id&gt; --poll
+diting asset-read --task-id &lt;task_id&gt; --type original
+diting asset-read --task-id &lt;task_id&gt; --type summary</code></pre>
+
+            <h2>文档导航</h2>
+            <ul>
+                <li><a href="/diting-ai-skills/guides/quick-start">快速开始（详细版）</a></li>
+                <li><a href="/diting-ai-skills/guides/basic-usage">基础用法与命令参考</a></li>
+                <li><a href="https://github.com/DiTingAI/diting-ai-skills/blob/main/README.md" target="_blank" rel="noopener">完整 README（安装渠道、参数、FAQ）</a></li>
+                <li><a href="https://diting.cc/api-doc.html" target="_blank" rel="noopener">谛听AI 开放 API 文档</a></li>
             </ul>
 
-            <h2>📚 Documentation</h2>
-            <p>Complete documentation is available in the repository:</p>
-            <ul>
-                <li><strong>Getting Started</strong>: Installation and setup guide</li>
-                <li><strong>API Reference</strong>: Detailed API documentation</li>
-                <li><strong>Examples</strong>: Code samples and use cases</li>
-                <li><strong>FAQ</strong>: Common questions and troubleshooting</li>
-            </ul>
+            <h2>常见问题</h2>
+            <h3>支持哪些平台和输入？</h3>
+            <p>支持 B站公开视频（BV / av / b23.tv 短链 / 多P合集）、主流短视频/图文平台分享链接或整段分享文案、本地音视频（CLI 单文件 ≤200MB，网页端 5GB 以内）。其他平台暂不支持，会明确报错且不扣额度；付费课程、充电专属、会员专享等非公开内容及纯音乐/纯画面不在处理范围。</p>
+            <h3>免费额度怎么算？</h3>
+            <p>每月 30 分钟免费额度，5 分钟以内短视频不扣时长。额度只在「音频提取完成」后扣减；链接非法、平台不支持、解析失败不会创建任务也不扣额度。实际耗时取决于视频时长、网络与当前队列。</p>
+            <h3>报 401 / 402 / 命令找不到怎么办？</h3>
+            <p>401 / Key 无效：到 <a href="https://diting.cc/skills?from=github&c=20261216-github-skills&client=skill" target="_blank" rel="noopener">diting.cc/skills</a> 重新生成并 <code>export DITING_API_KEY=新Key</code>；402 / 可用时长不足：额度是账号级的，查看套餐；<code>command not found: diting</code>：用 <code>node bin/diting.js ...</code> 或把 <code>~/.diting-skills</code> 加入 PATH。</p>
 
-            <h2>🔧 Features</h2>
-            <ul>
-                <li>🎥 <strong>Video Transcription</strong>: Convert video to text with high accuracy</li>
-                <li>🧠 <strong>AI-Powered Analysis</strong>: Extract insights and summaries</li>
-                <li>📊 <strong>Knowledge Management</strong>: Organize and search transcribed content</li>
-                <li>🔄 <strong>Workflow Integration</strong>: Connect with other tools and platforms</li>
-                <li>🔒 <strong>Security & Privacy</strong>: Data protection and compliance</li>
-            </ul>
+            <h2>English Overview</h2>
+            <p><strong>Diting AI Skills</strong> is the official Agent Skill / CLI from DiTing AI (diting.cc). It converts Bilibili videos, multi-part collections, short-video/social share links, and local audio/video files (up to 200MB via CLI) into timestamped transcripts and AI summaries, and searches your private knowledge base. Works with Claude Code, Cursor, OpenClaw, WorkBuddy, Codex, and other shell-capable agents (Node.js 18+, no npm install required).</p>
+<pre><code>curl -sSL https://raw.githubusercontent.com/DiTingAI/diting-ai-skills/main/install.sh | bash
+export DITING_API_KEY=your_key
+diting transcribe --url "https://www.bilibili.com/video/BV1f6HheYExS"</code></pre>
+            <p>Free tier: 30 minutes per month; videos under 5 minutes do not consume quota. Full workflow (collection knowledge extraction, quizzes, three-sentence notes, flashcards) is available at <a href="https://diting.cc/?from=github&c=20261216-github-skills&client=skill" target="_blank" rel="noopener">diting.cc</a>.</p>
 
             <div class="links">
-                <a href="https://github.com/DiTingAI/diting-ai-skills" class="link-btn" target="_blank">View on GitHub</a>
-                <a href="https://github.com/DiTingAI/diting-ai-skills/blob/main/README.md" class="link-btn secondary" target="_blank">Read Documentation</a>
-                <a href="https://github.com/DiTingAI/diting-ai-skills/issues" class="link-btn secondary" target="_blank">Report Issues</a>
+                <a href="https://github.com/DiTingAI/diting-ai-skills" class="link-btn" target="_blank" rel="noopener">View on GitHub</a>
+                <a href="https://github.com/DiTingAI/diting-ai-skills/blob/main/README.md" class="link-btn secondary" target="_blank" rel="noopener">Full README</a>
+                <a href="https://github.com/DiTingAI/diting-ai-skills/issues" class="link-btn secondary" target="_blank" rel="noopener">Report Issues</a>
+                <a href="https://diting.cc/?from=github&c=20261216-github-skills&client=skill" class="link-btn secondary" target="_blank" rel="noopener">谛听AI 官网</a>
             </div>
         </div>
 
         <div class="footer">
-            <p>© 2026 Diting AI. All rights reserved.</p>
-            <p>GitHub Pages successfully deployed at: <strong>https://ditingai.github.io/diting-ai-skills/</strong></p>
-            <p>Last updated: July 6, 2026</p>
+            <p>© 2026 谛听AI（diting.cc）· 北京谛听安途科技有限公司</p>
+            <p>Docs: https://ditingai.github.io/diting-ai-skills/ · Last updated: 2026-12-16 · v1.0.15</p>
         </div>
     </div>
 </body>

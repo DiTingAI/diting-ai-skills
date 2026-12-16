@@ -13,6 +13,18 @@
 
 ---
 
+## English Overview
+
+**Diting AI Skills** is the official Agent Skill / CLI from [DiTing AI](https://diting.cc/?from=github&c=20261216-github-skills&client=skill). It turns Bilibili videos, multi-part collections, short-video / social-platform share links, and local audio/video files (up to 200MB in the CLI) into timestamped transcripts and AI summaries, and searches your private knowledge base — callable from Claude Code, Cursor, OpenClaw, WorkBuddy, Codex, and other shell-capable agents.
+
+- **Install**: `curl -sSL https://raw.githubusercontent.com/DiTingAI/diting-ai-skills/main/install.sh | bash`
+- **Get an API key**: [diting.cc/skills](https://diting.cc/skills?from=github&c=20261216-github-skills&client=skill) (WeChat scan to sign in; 30 free minutes per month, videos under 5 minutes do not consume quota)
+- **Transcribe**: `diting transcribe --url "https://www.bilibili.com/video/BV1f6HheYExS"`
+- **Docs**: [ditingai.github.io/diting-ai-skills](https://ditingai.github.io/diting-ai-skills/) · [SKILL.md](SKILL.md)
+- **Full web workflow** (collection knowledge extraction, self-test, three-sentence notes, flashcards): [diting.cc](https://diting.cc/?from=github&c=20261216-github-skills&client=skill)
+
+---
+
 ## 一、能力边界
 
 | 能力 | 状态 |
@@ -41,11 +53,11 @@
 ## 二、快速开始（3 步）
 
 > **需要谛听账号**：API Key 是在账号里生成的，没有匿名通道。还没有账号时，
-> 下面第 1 步的链接用微信扫码即完成注册（免费，新账号送 30 分钟转写额度）。
+> 下面第 1 步的链接用微信扫码即完成注册（每月 30 分钟免费额度，5 分钟以内短视频不扣时长）。
 
 ### 1. 获取 API Key
 
-打开 <https://diting.cc/skills?from=skillhub&c=20261216-skillhub-v2&client=skill>，
+打开 <https://diting.cc/skills?from=github&c=20261216-github-skills&client=skill>，
 微信扫码登录（没有账号就是注册），登录后点「创建 API Key」。
 
 ### 2. 配置环境变量
@@ -67,7 +79,7 @@ diting --version     # 1.0.15 (channel=skillhub)
 > **跑不通？九成是这三条**：
 > ① `command not found: diting` → 用 `node bin/diting.js ...`，或把 `~/.diting-skills` 加进 `PATH`；
 > ② `401` / Key 无效 → Key 没导出或复制不全，先跑 `diting config` 自查，再 `export DITING_API_KEY=新Key`；
-> ③ `402` / `E2004` 可用时长不足 → 额度是账号级的，去 <https://diting.cc/pricing?from=skillhub&c=20261216-skillhub-v2&client=skill> 买时长包。
+> ③ `402` / `E2004` 可用时长不足 → 额度是账号级的，去 <https://diting.cc/pricing?from=github&c=20261216-github-skills&client=skill> 买时长包。
 >
 > 其余报错与排查顺序见下方 [七、常见问题](#七常见问题)，完整错误码表见 [ERROR_HANDLING.md](ERROR_HANDLING.md)。
 
@@ -112,7 +124,7 @@ DITING_SKILL_CHANNEL=<渠道> DITING_SKILL_CAMPAIGN=<活动> \
 | Claude Code | `claude-code` | `20261216-claude-code` | `https://diting.cc/skills?from=claude-code&c=20261216-claude-code&client=skill` |
 | Cursor | `cursor` | `20261216-cursor` | `https://diting.cc/skills?from=cursor&c=20261216-cursor&client=skill` |
 | OpenClaw | `openclaw` | `20261216-openclaw` | `https://diting.cc/skills?from=openclaw&c=20261216-openclaw&client=skill` |
-| GitHub 直装 | `github` | `20261216-github` | `https://diting.cc/skills?from=github&c=20261216-github&client=skill` |
+| GitHub 直装 | `github` | `20261216-github-skills` | `https://diting.cc/skills?from=github&c=20261216-github-skills&client=skill` |
 
 > 渠道变量要同时写进 shell 配置（`export DITING_SKILL_CHANNEL=<渠道>`）并保持到后续命令，
 > 否则 CLI 会回落到默认的 `skillhub`，渠道归因会算错。
@@ -166,8 +178,8 @@ node scripts/transcribe.js --video-id <id> --retry
 
 命令行负责「提交 + 取文本」。重新生成大纲 / 思维导图、批量管理文件、导出 Obsidian 等结构化加工在网页端完成：
 
-- 工作台：<https://diting.cc/home?from=skillhub&c=20261216-skillhub-v2&client=skill>
-- 额度与套餐：<https://diting.cc/pricing?from=skillhub&c=20261216-skillhub-v2&client=skill>
+- 工作台：<https://diting.cc/home?from=github&c=20261216-github-skills&client=skill>
+- 额度与套餐：<https://diting.cc/pricing?from=github&c=20261216-github-skills&client=skill>
 
 `transcribe` 的返回值里带 `portal_url`，可直接给用户。
 
@@ -193,11 +205,11 @@ node scripts/transcribe.js --video-id <id> --retry
 ## 七、常见问题
 
 **Q: 报 401 / API Key 无效？**
-去 <https://diting.cc/skills?from=skillhub&c=20261216-skillhub-v2&client=skill> 重新生成，然后 `export DITING_API_KEY=新Key`。
+去 <https://diting.cc/skills?from=github&c=20261216-github-skills&client=skill> 重新生成，然后 `export DITING_API_KEY=新Key`。
 （怀疑 Key 泄露时，在同一页面删除旧 Key 即可。）
 
 **Q: 报 402 / 可用时长不足，或 429 今日次数达上限？**
-免费额度按账号计。查看套餐：<https://diting.cc/pricing?from=skillhub&c=20261216-skillhub-v2&client=skill>。
+免费额度按账号计。查看套餐：<https://diting.cc/pricing?from=github&c=20261216-github-skills&client=skill>。
 
 **Q: `command not found: diting`？**
 用 `node bin/diting.js ...` 或自行把目录加到 PATH：

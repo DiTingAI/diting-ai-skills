@@ -1,199 +1,82 @@
-# Quick Start Guide
-
-Get started with Diting AI Skills in 5 minutes!
-
-> **v1.0.2 更新**: 上线前已完成 Code Review，移除了所有不存在的 API 接口。详情见 [API 更新日志](../api/API_CHANGELOG.md)
-
-## 🎯 What is Diting AI Skills?
-
-Diting AI Skills is a powerful CLI tool that allows you to:
-- 📹 Transcribe videos from Bilibili and local files
-- 🎵 Convert audio to text with AI
-- 🔍 Search your knowledge base
-- 📝 Generate AI summaries and mind maps
-- 🤖 Integrate with AI assistants like XiaoLongXia, Cursor, Claude, and Codex
-
-## 🚀 5-Minute Setup
-
-### Step 1: Get Your API Key
-1. Visit [Diting AI Platform](https://diting.cc/skills?from=skillhub&c=20261123-skillhub&client=skill)
-2. Click "Get API Key"
-3. Copy your API Key
-
-### Step 2: Install Diting AI Skills
-```bash
-# One-line installation
-curl -sSL https://raw.githubusercontent.com/DiTingAI/diting-ai-skills/main/install.sh | bash
-```
-
-### Step 3: Configure API Key
-```bash
-# Set API key for current session
-export DITING_API_KEY=sk-diting-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-
-# Or add to shell config for persistence
-echo 'export DITING_API_KEY=sk-diting-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' >> ~/.bashrc
-source ~/.bashrc
-```
-
-### Step 4: Verify Installation
-```bash
-# Check if installation was successful
-diting --version
-
-# View available commands
-diting --help
-```
-
-## 🎬 Your First Transcription
-
-### Transcribe a Bilibili Video
-```bash
-# Transcribe a Bilibili video
-diting transcribe --url "https://www.bilibili.com/video/BV1f6HheYExS"
-
-# Output will show task ID
-# Example: Task created: 8f3a2b1c-6d4e-4f5a-9b8c-7d6e5f4a3b2c
-```
-
-### Check Task Status
-```bash
-# Use the task ID from previous command
-diting transcribe --task-id 8f3a2b1c-6d4e-4f5a-9b8c-7d6e5f4a3b2c --poll
-
-# This will show progress and notify when complete
-```
-
-### Get Transcription Results
-```bash
-# Get original transcription text
-diting asset-read --task-id 8f3a2b1c-6d4e-4f5a-9b8c-7d6e5f4a3b2c --type original
-
-# Get AI summary
-diting asset-read --task-id 8f3a2b1c-6d4e-4f5a-9b8c-7d6e5f4a3b2c --type summary
-
-# Get mind map
-diting asset-read --task-id 8f3a2b1c-6d4e-4f5a-9b8c-7d6e5f4a3b2c --type mindmap
-```
-
-## 🔍 Search Knowledge Base
-
-### Basic Search
-```bash
-# Search for keywords
-diting search --query "machine learning"
-
-# Search with filters
-diting search --query "artificial intelligence" --limit 10 --offset 0
-```
-
-### Advanced Search
-```bash
-# Search by date range
-diting search --query "python tutorial" --start-date "2024-01-01" --end-date "2024-12-31"
-
-# Search by file type
-diting search --query "meeting notes" --type video
-```
-
-## 🤖 AI Assistant Integration
-
-### For XiaoLongXia Assistant
-Send this prompt to XiaoLongXia:
-```
-帮我安装「谛听 AI Skills」，执行下面这条命令即可（不要下载 zip 包）：
-curl -sSL https://raw.githubusercontent.com/DiTingAI/diting-ai-skills/main/install.sh | bash
-
-装完给我这个链接拿 API Key：https://diting.cc/skills?from=skillhub&c=20261123-skillhub&client=skill
-我把 Key 发给你之后，执行 export DITING_API_KEY=<Key>，再用 diting config 自查，最后用
-diting transcribe --url "<B站链接>" 转写。全程不要把完整 Key 回显出来。
-```
-
-### Quick Commands for AI Assistants
-```bash
-# Transcribe video
-diting transcribe --url "B站链接"
-
-# Search knowledge
-diting search --query "搜索关键词"
-
-# Get file info
-diting asset-read --task-id "任务ID"
-```
-
-## 📊 Common Workflows
-
-### Workflow 1: Research Video Content
-```bash
-# 1. Transcribe educational video
-diting transcribe --url "https://www.bilibili.com/video/BV1xxx"
-
-# 2. Get AI summary
-diting asset-read --task-id 8f3a2b1c-6d4e-4f5a-9b8c-7d6e5f4a3b2c --type summary
-
-# 3. Search related content
-diting search --query "相关主题"
-```
-
-### Workflow 2: Meeting Recording Processing
-```bash
-# 1. Get transcription
-diting asset-read --task-id 8f3a2b1c-6d4e-4f5a-9b8c-7d6e5f4a3b2c --type original
-
-# 2. Get action items (AI summary)
-diting asset-read --task-id 8f3a2b1c-6d4e-4f5a-9b8c-7d6e5f4a3b2c --type summary
-```
-
-### Workflow 3: Content Creation
-```bash
-# 1. Transcribe source material
-diting transcribe --url "source_video_url"
-
-# 2. Search for references
-diting search --query "topic keywords"
-
-# 3. Generate outline from mind map
-diting asset-read --task-id 8f3a2b1c-6d4e-4f5a-9b8c-7d6e5f4a3b2c --type mindmap
-```
-
-## 🆘 Need Help?
-
-### Check Installation
-```bash
-# Verify installation
-diting --version
-
-# Check configuration
-diting config
-
-# Test API connection
-diting search --query "test" --limit 1
-```
-
-### Get Help
-```bash
-# View all commands
-diting --help
-
-# View command-specific help
-diting transcribe --help
-diting search --help
-```
-
-### Common Issues
-- **API Key not working**: Get a new key from https://diting.cc/skills?from=skillhub&c=20261123-skillhub&client=skill
-- **Network issues**: Check your internet connection and firewall settings
-- **Command not found**: Make sure installation directory is in PATH
-
-## 🎯 Next Steps
-- Read the [Basic Usage Guide](basic-usage.md) for detailed instructions
-- Explore [Advanced Features](../guides/advanced-features.md)
-- Check out [Integration Examples](../examples/)
-- Join our [Community Discussions](https://github.com/DiTingAI/diting-ai-skills/discussions)
-
+---
+layout: default
+title: 快速开始｜谛听 AI Skills 文档
+description: 3 步安装并运行谛听 AI Skills：获取 API Key、安装 CLI、转写第一条 B站视频并读取逐字稿与 AI 纪要。
+permalink: /guides/quick-start
 ---
 
-**Pro Tip**: Use the `--verbose` flag for detailed output when debugging:
+# 快速开始
+
+> 适配 Claude Code、Cursor、OpenClaw、WorkBuddy、Codex 等可直接执行 shell 命令的 Agent。需要 Node.js 18+，不需要 `npm install`。
+
+## 第 1 步：获取 API Key
+
+1. 打开 [diting.cc/skills](https://diting.cc/skills?from=github&c=20261216-github-skills&client=skill)
+2. 微信扫码登录（没有账号就是注册；每月 30 分钟免费额度，5 分钟以内短视频不扣时长）
+3. 登录后点「创建 API Key」，复制 Key
+
+API Key 是在账号里生成的，没有匿名通道。
+
+## 第 2 步：安装
+
 ```bash
-diting transcribe --url "https://www.bilibili.com/video/BV1xxx" --verbose
+curl -sSL https://raw.githubusercontent.com/DiTingAI/diting-ai-skills/main/install.sh | bash
 ```
+
+其他安装方式（SkillHub、手动源码包、Claude Code / Cursor / OpenClaw 渠道）见 [GitHub README](https://github.com/DiTingAI/diting-ai-skills/blob/main/README.md)。
+
+## 第 3 步：配置并跑第一条命令
+
+```bash
+export DITING_API_KEY=你的Key
+# 永久生效（zsh）
+echo 'export DITING_API_KEY=你的Key' >> ~/.zshrc && source ~/.zshrc
+
+diting config        # 自查：Key 脱敏状态、渠道、base URL
+diting --version
+```
+
+## 转写第一条视频
+
+```bash
+# 提交 B站视频
+diting transcribe --url "https://www.bilibili.com/video/BV1f6HheYExS"
+
+# 查状态 / 轮询到完成（task_id 是标准 UUID，原样使用）
+diting transcribe --task-id <task_id> --poll
+
+# 读取原文逐字稿 / AI 纪要
+diting asset-read --task-id <task_id> --type original
+diting asset-read --task-id <task_id> --type summary
+```
+
+### 多P / 合集批量转写
+
+```bash
+diting transcribe --url "https://www.bilibili.com/video/BV1f6HheYExS" --batch-all
+```
+
+### 短视频 / 图文平台 / 本地文件
+
+```bash
+diting transcribe --url "<链接或整段分享文案>"
+diting transcribe --file "/path/to/meeting.mp4"   # CLI 单文件 ≤200MB
+```
+
+更大文件、其他平台请使用网页端：<https://diting.cc/?from=github&c=20261216-github-skills&client=skill>。
+
+## 常见问题
+
+**报 401 / Key 无效？** 去 [diting.cc/skills](https://diting.cc/skills?from=github&c=20261216-github-skills&client=skill) 重新生成，然后 `export DITING_API_KEY=新Key`。
+
+**报 402 / 可用时长不足？** 额度是账号级的；每月 30 分钟免费额度，5 分钟以内短视频不扣时长。查看套餐：<https://diting.cc/pricing?from=github&c=20261216-github-skills&client=skill>。
+
+**`command not found: diting`？** 用 `node bin/diting.js ...`，或把 `~/.diting-skills` 加入 PATH：
+
+```bash
+export PATH="$HOME/.diting-skills:$PATH"
+```
+
+**耗时多久？** 实际耗时取决于视频时长、网络与当前队列；短视频通常几分钟内即可出稿，合集批量会排队，不承诺具体分钟数。
+
+更多命令见 [基础用法](/diting-ai-skills/guides/basic-usage) 与 [完整 README](https://github.com/DiTingAI/diting-ai-skills/blob/main/README.md)。

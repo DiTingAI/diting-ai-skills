@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ditingai.github.io/diting-ai-skills/sitemap.xml

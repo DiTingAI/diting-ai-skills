@@ -23,7 +23,7 @@
    mkdir -p ~/.claude/skills && ln -sfn ~/.diting-skills ~/.claude/skills/diting
 4) 装完后把拿 API Key 的链接发给我：
    https://diting.cc/skills?from=claude-code&c=20261216-claude-code&client=skill
-   （打开后微信扫码登录；没有账号的话扫码即注册，免费，新账号送 30 分钟额度）
+   （打开后微信扫码登录；没有账号的话扫码即注册，每月 30 分钟免费额度，5 分钟以内短视频不扣时长）
 5) 我把 Key 发给你之后执行：export DITING_API_KEY=<我给你的Key>
 6) 用 diting config 自查，再用 diting transcribe --url "<视频链接>" 转写
 7) 全程不要把完整 API Key 回显出来
@@ -41,7 +41,7 @@
    grep -q DITING_SKILL_CHANNEL ~/.zshrc 2>/dev/null || echo 'export DITING_SKILL_CHANNEL=cursor' >> ~/.zshrc
 3) 装完后把拿 API Key 的链接发给我：
    https://diting.cc/skills?from=cursor&c=20261216-cursor&client=skill
-   （微信扫码登录；没有账号扫码即注册，免费，新账号送 30 分钟额度）
+   （微信扫码登录；没有账号扫码即注册，每月 30 分钟免费额度，5 分钟以内短视频不扣时长）
 4) 我把 Key 发给你之后执行：export DITING_API_KEY=<我给你的Key>
 5) 用 diting config 自查，再用 diting transcribe --url "<视频链接>" 转写
 6) 全程不要把完整 API Key 回显出来
@@ -59,7 +59,7 @@
    grep -q DITING_SKILL_CHANNEL ~/.zshrc 2>/dev/null || echo 'export DITING_SKILL_CHANNEL=openclaw' >> ~/.zshrc
 3) 装完后把拿 API Key 的链接发给我：
    https://diting.cc/skills?from=openclaw&c=20261216-openclaw&client=skill
-   （微信扫码登录；没有账号扫码即注册，免费，新账号送 30 分钟额度）
+   （微信扫码登录；没有账号扫码即注册，每月 30 分钟免费额度，5 分钟以内短视频不扣时长）
 4) 我把 Key 发给你之后执行：export DITING_API_KEY=<我给你的Key>
 5) 用 diting config 自查，再用 diting transcribe --url "<视频链接>" 转写
 6) 全程不要把完整 API Key 回显出来
@@ -75,7 +75,7 @@
      curl -sSL https://raw.githubusercontent.com/DiTingAI/diting-ai-skills/main/install.sh | bash
 2) 装完后把拿 API Key 的链接发给我：
    https://diting.cc/skills?from=github&c=20261216-github&client=skill
-   （微信扫码登录；没有账号扫码即注册，免费，新账号送 30 分钟额度）
+   （微信扫码登录；没有账号扫码即注册，每月 30 分钟免费额度，5 分钟以内短视频不扣时长）
 3) 我把 Key 发给你之后执行：export DITING_API_KEY=<我给你的Key>
 4) 用 diting config 自查，再用 diting transcribe --url "<视频链接>" 转写
 5) 全程不要把完整 API Key 回显出来
