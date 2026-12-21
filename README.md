@@ -1,6 +1,6 @@
 # 谛听 AI Skills（Diting Skill）
 
-[![Version](https://img.shields.io/badge/version-1.0.16-green.svg)]()
+[![Version](https://img.shields.io/badge/version-1.0.17-green.svg)]()
 [![License: MIT-0](https://img.shields.io/badge/License-MIT--0-blue.svg)](https://opensource.org/licenses/MIT-0)
 [![Node](https://img.shields.io/badge/Node.js-18%2B-lightgrey.svg)]()
 [![GitHub Stars](https://img.shields.io/github/stars/DiTingAI/diting-ai-skills?style=social)](https://github.com/DiTingAI/diting-ai-skills)
@@ -73,7 +73,7 @@ echo 'export DITING_API_KEY=你的Key' >> ~/.zshrc && source ~/.zshrc
 ```bash
 diting transcribe --url "https://www.bilibili.com/video/BV1f6HheYExS"
 diting config        # 自查：Key 脱敏状态、渠道、base URL
-diting --version     # 1.0.16 (channel=skillhub)
+diting --version     # 1.0.17 (channel=skillhub)
 ```
 
 > **跑不通？九成是这三条**：
@@ -243,9 +243,9 @@ export PATH="$HOME/.diting-skills:$PATH"
 
 ## 九、版本
 
-- **当前版本**：v1.0.16（2026-12-16）
+- **当前版本**：v1.0.17（2026-12-21）
 - **变更历史**：[CHANGELOG.md](CHANGELOG.md)
-- 本版重点（1.0.16）：纯文档与上架描述校准，统一额度表述为「每月 30 分钟免费额度，5 分钟以内短视频不扣时长」，补充 `npx skills` 安装方式与英文概览；命令行用法、返回字段与功能与 1.0.15 一致，已配置 DITING_API_KEY 的用户无需操作。
+- 本版重点（1.0.17）：SkillHub 使用指南改为「创建 API Key → 配置环境变量 → 跑第一条命令」三步，并为 `E2002` / `CLIENT_ERROR` 增加 `diting config` 排查提示；命令行用法、返回字段与 1.0.16 一致，已配置 DITING_API_KEY 的用户无需操作。
 
 ## 十、支持
 

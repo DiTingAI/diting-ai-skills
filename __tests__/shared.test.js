@@ -1,6 +1,12 @@
 #!/usr/bin/env node
 
-const { parseArgs, extractBilibiliUrl, isValidBilibiliUrl } = require('../scripts/shared');
+const {
+  parseArgs,
+  extractBilibiliUrl,
+  isValidBilibiliUrl,
+  formatErrorHint,
+  formatParamErrorMessage
+} = require('../scripts/shared');
 
 function describe(name, fn) {
   console.log(`\n📝 ${name}:`);
@@ -77,6 +83,23 @@ describe('shared utilities', () => {
     expect(isValidBilibiliUrl('BV1f6HheYExS')).toBe(true);
     expect(isValidBilibiliUrl('https://youtube.com/watch?v=abc')).toBe(false);
     expect(isValidBilibiliUrl('invalid')).toBe(false);
+  });
+
+  test('formatParamErrorMessage should be actionable for E2002', () => {
+    const message = formatParamErrorMessage({
+      status: 400,
+      errorCode: 'E2002',
+      errorMessage: '无效的请求参数'
+    });
+    expect(message).toContain('请求参数有误');
+    expect(message).toContain('diting config');
+    expect(message).toContain('网页端提交');
+  });
+
+  test('formatErrorHint should only add hint for known codes', () => {
+    expect(formatErrorHint('E2002')).toContain('diting config');
+    expect(formatErrorHint('CLIENT_ERROR')).toContain('ERROR_HANDLING.md');
+    expect(formatErrorHint('E2004')).toBe('');
   });
 });
 

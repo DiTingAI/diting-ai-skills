@@ -57,7 +57,7 @@ node bin/diting.js --help
 
 ```bash
 node -v                                   # 是否 ≥ 18
-diting --version                          # 是否 1.0.16
+diting --version                          # 是否 1.0.17
 diting config                             # Key / 渠道 / visitor_id
 curl -s -o /dev/null -w '%{http_code}\n' https://api.diting.cc/api/v1/videos  # 401 = 网络与路由正常
 ```

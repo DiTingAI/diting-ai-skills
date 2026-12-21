@@ -84,6 +84,23 @@ function isRetryableError(error) {
   return status >= 500 && status < 600;
 }
 
+/**
+ * 把 400 / E2002 这类提交前参数错误翻译成用户能执行的下一步。
+ * 只改文案，不改 errorCode / status / 埋点口径。
+ */
+function formatParamErrorMessage({ status, errorCode, errorMessage }) {
+  const base = errorMessage || `请求失败 ${status}`;
+  return `请求参数有误（${errorCode || 'HTTP_400'}）：${base}。请检查链接是否完整、分享文案是否复制了多余字符；本地文件请用 --file 并提供存在的路径；运行 diting config 自查 Key / 渠道，仍失败请到网页端提交：${channel.libraryUrl()}`;
+}
+
+/** 顶层 catch 的补充提示：只对已知可自助排查的错误码追加一行。 */
+function formatErrorHint(errorCode) {
+  if (errorCode === 'E2002' || errorCode === 'CLIENT_ERROR') {
+    return '排查建议：运行 diting config 自查 Key / 渠道 / base URL；或打开 ERROR_HANDLING.md 查看对应错误码。';
+  }
+  return '';
+}
+
 async function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -189,6 +206,8 @@ async function parseJsonResponse(response) {
       } else {
         message = '请求过于频繁，请稍后再试';
       }
+    } else if (response.status === 400 || errorCode === 'E2002') {
+      message = formatParamErrorMessage({ status: response.status, errorCode, errorMessage });
     }
 
     // 带上状态码：有些路由「只认网页登录态」，401 并不代表 Key 有问题，
@@ -411,7 +430,9 @@ module.exports = {
   buildAttributedUrl: channel.buildAttributedUrl,
   channel: channel.CHANNEL,
   extractBilibiliUrl,
+  formatErrorHint,
   formatJson,
+  formatParamErrorMessage,
   getConfig,
   getVisitorId: channel.getVisitorId,
   homeUrl: channel.homeUrl,

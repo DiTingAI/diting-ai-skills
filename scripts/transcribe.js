@@ -5,6 +5,7 @@ const path = require('path');
 
 const {
   buildAttributedUrl,
+  formatErrorHint,
   formatJson,
   getConfig,
   libraryUrl,
@@ -642,6 +643,8 @@ async function main() {
 if (require.main === module) {
   main().catch(async (error) => {
     console.error(error.message || error);
+    const hint = formatErrorHint(error.errorCode);
+    if (hint) console.error(hint);
     // 提交前就失败的（链接无效 / Key 失效 / 额度不足 / 触发限流）不会创建任务，
     // 服务端没有记录，这条事件是它们进埋点的唯一出口。
     // 已经在上游上报过的（reported=true）不重复报，避免把一次失败算成两次。
