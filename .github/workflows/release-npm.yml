@@ -1,7 +1,8 @@
 name: Publish to npm
 
-# 仅在 v* tag 推送时运行；首次发布前需在仓库 Secrets 配置 NPM_TOKEN，
-# 或在 npm 包设置里配置 Trusted Publishing（之后可移除 NPM_TOKEN）。
+# 仅在 v* tag 推送时运行。
+# 发布鉴权：npm 包已配置 Trusted Publishing（GitHub Actions OIDC），
+# 通过 `id-token: write` 自动换取短期发布凭证，不再依赖 NPM_TOKEN。
 on:
   push:
     tags:
@@ -37,5 +38,3 @@ jobs:
 
       - name: Publish to npm
         run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
