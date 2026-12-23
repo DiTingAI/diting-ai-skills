@@ -106,7 +106,7 @@ node bin/diting.js --help
 ## 三、装完自检
 
 ```bash
-diting --version     # 期望输出：1.0.17 (channel=<你的渠道>)
+diting --version     # 期望输出：1.0.18 (channel=<你的渠道>)
 diting config        # Key 脱敏状态、base URL、渠道、visitor_id
 diting transcribe --url "<视频链接>"
 ```

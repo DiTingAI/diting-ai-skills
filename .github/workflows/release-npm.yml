@@ -1,0 +1,41 @@
+name: Publish to npm
+
+# 仅在 v* tag 推送时运行；首次发布前需在仓库 Secrets 配置 NPM_TOKEN，
+# 或在 npm 包设置里配置 Trusted Publishing（之后可移除 NPM_TOKEN）。
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Verify tag matches package version
+        run: |
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          echo "package=${PKG_VERSION} tag=${TAG_VERSION}"
+          test "$PKG_VERSION" = "$TAG_VERSION"
+
+      - name: Run tests
+        run: npm test
+
+      - name: Verify package contents
+        run: npm pack --dry-run
+
+      - name: Publish to npm
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

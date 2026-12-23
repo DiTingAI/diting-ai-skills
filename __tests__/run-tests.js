@@ -12,7 +12,8 @@ const testFiles = [
   'channel.test.js',
   'platform.test.js',
   'cli.test.js',
-  'install.test.js'
+  'install.test.js',
+  'postinstall.test.js'
 ];
 
 let passed = 0;

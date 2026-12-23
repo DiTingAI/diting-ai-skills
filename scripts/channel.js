@@ -35,8 +35,6 @@ const LANDING_ORIGIN = 'https://diting.cc';
 const DEFAULT_CHANNEL = 'skillhub';
 const DEFAULT_CAMPAIGN = '20261216-skillhub-v2';
 
-const CHANNEL = sanitize(process.env.DITING_SKILL_CHANNEL) || DEFAULT_CHANNEL;
-const CAMPAIGN = sanitize(process.env.DITING_SKILL_CAMPAIGN) || DEFAULT_CAMPAIGN;
 const TELEMETRY_ENABLED = String(process.env.DITING_SKILL_TELEMETRY || '1').trim() !== '0';
 
 let cachedVisitorId = '';
@@ -50,6 +48,27 @@ function sanitize(value) {
     .replace(/[^a-z0-9-]/g, '')
     .slice(0, 32);
 }
+
+/**
+ * 读取 npm 安装时写入的本机渠道配置；环境变量优先级始终最高。
+ * 仅用于没有显式设置 DITING_SKILL_CHANNEL 的运行场景。
+ */
+function readChannelConfig() {
+  try {
+    const file = path.join(getInstallDir(), 'channel.json');
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return {
+      channel: sanitize(parsed.channel),
+      campaign: sanitize(parsed.campaign)
+    };
+  } catch {
+    return {};
+  }
+}
+
+const FILE_CHANNEL_CONFIG = readChannelConfig();
+const CHANNEL = sanitize(process.env.DITING_SKILL_CHANNEL) || FILE_CHANNEL_CONFIG.channel || DEFAULT_CHANNEL;
+const CAMPAIGN = sanitize(process.env.DITING_SKILL_CAMPAIGN) || FILE_CHANNEL_CONFIG.campaign || DEFAULT_CAMPAIGN;
 
 function getInstallDir() {
   return process.env.DITING_SKILL_HOME || path.join(os.homedir(), '.diting-skills');

@@ -1,11 +1,21 @@
 {
   "name": "diting-skills",
-  "version": "1.0.17",
+  "version": "1.0.18",
   "description": "谛听 AI Skills - 提交视频链接（含多P / 合集）、主流短视频 / 图文平台分享链接，或本地音视频文件创建转写任务，查询状态，读取原文与纪要，并检索私有知识库。需要谛听账号（diting.cc 微信扫码即注册，每月 30 分钟免费额度，5 分钟以内短视频不扣时长）与 API Key。",
   "main": "./bin/diting.js",
   "license": "MIT-0",
   "author": "diting",
   "homepage": "https://diting.cc",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DiTingAI/diting-ai-skills.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DiTingAI/diting-ai-skills/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "bin": {
     "diting": "./bin/diting.js"
   },
@@ -26,6 +36,7 @@
     "build:binary:win-x64": "node ./scripts/build_binary.js --target node18-win-x64 --output dist/diting-win-x64.exe",
     "build:binary:all": "npm run build:binary:macos-arm64 && npm run build:binary:macos-x64 && npm run build:binary:linux-x64 && npm run build:binary:win-x64",
     "test": "node __tests__/run-tests.js",
+    "postinstall": "node ./scripts/postinstall.js",
     "release:zip": "node ./scripts/create-release-zip.js",
     "release:verify": "node ./scripts/verify-release.js",
     "release": "npm test && npm run release:zip && npm run release:verify",
@@ -48,7 +59,13 @@
     "bilibili",
     "cli",
     "openclaw",
-    "skill"
+    "skill",
+    "agent-skills",
+    "claude-code",
+    "cursor",
+    "workbuddy",
+    "diting-ai",
+    "video-transcription"
   ],
   "clawhub": {
     "acceptLicenseTerms": true

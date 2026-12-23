@@ -23,6 +23,15 @@ API Key 是在账号里生成的，没有匿名通道。
 curl -sSL https://raw.githubusercontent.com/DiTingAI/diting-ai-skills/main/install.sh | bash
 ```
 
+### 其他安装方式：npm
+
+```bash
+npm install -g diting-skills
+diting --version
+```
+
+> npm 安装会自动写入本机渠道配置（`from=npm`，`c=20261223-npm`）；Node.js 18+ 即可运行。
+
 ### 其他安装方式：npx skills
 
 ```bash

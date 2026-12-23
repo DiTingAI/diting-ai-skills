@@ -2,6 +2,23 @@
 
 所有项目的显著变更都将记录在此文件中。
 
+## [1.0.18] - 2026-12-23
+
+> 主题：**npm 渠道首发准备 + npm 安装自动归因（零 API/功能变更）**。
+> 背景：npm 上 `diting-skills` 可用且当前仓库已是完整 Node CLI；补齐 npm 分发与安装渠道识别，避免 npm 流量被默认记入 SkillHub。
+
+### 变更
+
+- `package.json` 补充 `repository` / `bugs` / `engines`（Node.js >=18）与 Agent Skill / CLI 关键词；新增 `postinstall` 脚本。
+- 新增 `scripts/postinstall.js`：npm 安装时在 `~/.diting-skills/channel.json` 写入 `channel=npm`、`campaign=20261223-npm`（env 优先、既存配置不覆盖、源码 checkout 跳过）。
+- `scripts/channel.js` 支持读取 `~/.diting-skills/channel.json`，仍以 `DITING_SKILL_CHANNEL` / `DITING_SKILL_CAMPAIGN` 为最高优先级，默认渠道保持 `skillhub`。
+- 新增 `.github/workflows/release-npm.yml`：推送 `v*` tag 时测试、校验 tag 与版本号、`npm pack --dry-run`、`npm publish --provenance`。
+- README / 文档站 / `llms.txt` 补充 npm 安装方式与 npm 渠道归因说明。
+
+### 不变
+
+命令行参数、返回字段、API 协议、错误码、埋点事件名与 SkillHub 默认渠道行为均与 1.0.17 一致。
+
 ## [1.0.17] - 2026-12-21
 
 > 主题：**SkillHub 使用指南改为 3 步上手（零功能变更）**。

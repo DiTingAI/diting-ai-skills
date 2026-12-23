@@ -1,6 +1,6 @@
 # 谛听 AI Skills（Diting Skill）
 
-[![Version](https://img.shields.io/badge/version-1.0.17-green.svg)]()
+[![Version](https://img.shields.io/badge/version-1.0.18-green.svg)]()
 [![License: MIT-0](https://img.shields.io/badge/License-MIT--0-blue.svg)](https://opensource.org/licenses/MIT-0)
 [![Node](https://img.shields.io/badge/Node.js-18%2B-lightgrey.svg)]()
 [![GitHub Stars](https://img.shields.io/github/stars/DiTingAI/diting-ai-skills?style=social)](https://github.com/DiTingAI/diting-ai-skills)
@@ -73,7 +73,7 @@ echo 'export DITING_API_KEY=你的Key' >> ~/.zshrc && source ~/.zshrc
 ```bash
 diting transcribe --url "https://www.bilibili.com/video/BV1f6HheYExS"
 diting config        # 自查：Key 脱敏状态、渠道、base URL
-diting --version     # 1.0.17 (channel=skillhub)
+diting --version     # 1.0.18 (channel=skillhub)
 ```
 
 > **跑不通？九成是这三条**：
@@ -86,6 +86,17 @@ diting --version     # 1.0.17 (channel=skillhub)
 ---
 
 ## 三、安装
+
+### 方式 0：npm 安装（Node.js 18+）
+
+```bash
+npm install -g diting-skills
+diting --version
+# 或免安装运行
+npx -y diting-skills --help
+```
+
+> npm 安装会自动把本机渠道配置写入 `~/.diting-skills/channel.json`（`channel=npm`、`campaign=20261223-npm`）；可用环境变量 `DITING_SKILL_CHANNEL` 覆盖，或用 `DITING_SKILL_POSTINSTALL=0` 关闭自动写入。
 
 ### 方式 1：SkillHub / Agent 内安装（推荐）
 
@@ -125,6 +136,7 @@ DITING_SKILL_CHANNEL=<渠道> DITING_SKILL_CAMPAIGN=<活动> \
 | Cursor | `cursor` | `20261216-cursor` | `https://diting.cc/skills?from=cursor&c=20261216-cursor&client=skill` |
 | OpenClaw | `openclaw` | `20261216-openclaw` | `https://diting.cc/skills?from=openclaw&c=20261216-openclaw&client=skill` |
 | GitHub 直装 | `github` | `20261216-github-skills` | `https://diting.cc/skills?from=github&c=20261216-github-skills&client=skill` |
+| npm 直装 | `npm` | `20261223-npm` | `https://diting.cc/skills?from=npm&c=20261223-npm&client=skill` |
 
 > 渠道变量要同时写进 shell 配置（`export DITING_SKILL_CHANNEL=<渠道>`）并保持到后续命令，
 > 否则 CLI 会回落到默认的 `skillhub`，渠道归因会算错。
@@ -207,6 +219,7 @@ node scripts/transcribe.js --video-id <id> --retry
 | `X-Page-Url` | 带 `from` / `c` 参数的落地地址 |
 | `X-Aiditing-Client` | 固定 `skill` |
 
+- npm 安装包会通过 `postinstall` 写入本机 `~/.diting-skills/channel.json`（未显式设置 `DITING_SKILL_CHANNEL` 时使用 `npm` 渠道）；可用 `DITING_SKILL_POSTINSTALL=0` 关闭。
 - 只上报随机匿名标识，**不含用户名、主机名、文件路径、IP**；转写内容不会被用于训练。
 - 关闭上报：`export DITING_SKILL_TELEMETRY=0`
 - 从其它渠道分发本包时可覆盖：`DITING_SKILL_CHANNEL` / `DITING_SKILL_CAMPAIGN`
@@ -243,9 +256,9 @@ export PATH="$HOME/.diting-skills:$PATH"
 
 ## 九、版本
 
-- **当前版本**：v1.0.17（2026-12-21）
+- **当前版本**：v1.0.18（2026-12-23）
 - **变更历史**：[CHANGELOG.md](CHANGELOG.md)
-- 本版重点（1.0.17）：SkillHub 使用指南改为「创建 API Key → 配置环境变量 → 跑第一条命令」三步，并为 `E2002` / `CLIENT_ERROR` 增加 `diting config` 排查提示；命令行用法、返回字段与 1.0.16 一致，已配置 DITING_API_KEY 的用户无需操作。
+- 本版重点（1.0.18）：npm 首发准备与安装自动归因配置（package 元数据、postinstall 写入 npm 渠道、GitHub Actions 发布流水线）；命令行用法、返回字段与 1.0.17 一致，已配置 DITING_API_KEY 的用户无需操作。
 
 ## 十、支持
 
