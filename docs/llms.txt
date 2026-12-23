@@ -7,6 +7,7 @@
 - 文档首页：https://ditingai.github.io/diting-ai-skills/
 - 快速开始：https://ditingai.github.io/diting-ai-skills/guides/quick-start
 - 基础用法：https://ditingai.github.io/diting-ai-skills/guides/basic-usage
+- Integrations（English，Cursor / Claude Code / Codex）：https://ditingai.github.io/diting-ai-skills/guides/integrations
 - GitHub 仓库：https://github.com/DiTingAI/diting-ai-skills
 
 ## 核心能力
@@ -36,6 +37,12 @@
 
 本仓库是谛听AI（diting.cc）的 Agent 接入层。视频转文字只是入口；完整的合集知识提取（模块 → 知识点 → 单集索引）、自测（考一下）、我的三句话、复习这集 / 整套复习（闪卡）在网页端完成。
 
+## English: video-to-knowledge workflows
+
+Diting AI Skills is a video-to-knowledge layer for developers, researchers, and AI-assistant users: transcription is the entry point, and the output is timestamped transcripts, AI summaries, outlines, and a private searchable knowledge base you can query from Cursor, Claude Code, Codex, or any shell-capable agent.
+
+Integration guide (English, with copy-paste rules for Cursor / Claude Code / Codex): https://ditingai.github.io/diting-ai-skills/guides/integrations
+
 ## 更新
 
-本文件最后更新于 2026 年 12 月 16 日。
+本文件最后更新于 2026 年 12 月 23 日。

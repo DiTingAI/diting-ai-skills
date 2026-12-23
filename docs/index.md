@@ -22,6 +22,7 @@ description: 谛听AI 官方 Agent Skill / CLI：把 B站视频、多P合集、�
 
 - [快速开始](/diting-ai-skills/guides/quick-start)
 - [基础用法与命令参考](/diting-ai-skills/guides/basic-usage)
+- [Integrations: Cursor / Claude Code / Codex（English）](/diting-ai-skills/guides/integrations)
 - [完整 README（GitHub）](https://github.com/DiTingAI/diting-ai-skills/blob/main/README.md)
 - [开放 API 文档](https://diting.cc/api-doc.html)
 - [给 AI 阅读的站点说明](https://diting.cc/llms.txt)
@@ -46,9 +47,10 @@ description: 谛听AI 官方 Agent Skill / CLI：把 B站视频、多P合集、�
 
 ## English Overview
 
-**Diting AI Skills** is the official Agent Skill / CLI from DiTing AI (diting.cc): transcribe Bilibili videos, multi-part collections, short-video share links and local audio/video files (≤200MB in CLI) into timestamped transcripts and AI summaries, then search your private knowledge base. Node.js 18+, no npm install required.
+**Video-to-knowledge, not just transcription.** **Diting AI Skills** is the official Agent Skill / CLI from DiTing AI (diting.cc) — a video-to-knowledge layer for developers, researchers, and AI-assistant users. Transcribe Bilibili videos, multi-part collections, short-video share links and local audio/video files (≤200MB in CLI) into timestamped transcripts and AI summaries, then search your private knowledge base. Node.js 18+; the install script uses Node's built-in fetch and needs no dependency installation.
 
 - [GitHub README](https://github.com/DiTingAI/diting-ai-skills/blob/main/README.md)
 - [Quick Start](/diting-ai-skills/guides/quick-start)
 - [Basic Usage](/diting-ai-skills/guides/basic-usage)
+- [Integrations: Cursor / Claude Code / Codex](/diting-ai-skills/guides/integrations)
 - [Official site](https://diting.cc/?from=github&c=20261216-github-skills&client=skill)

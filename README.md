@@ -15,13 +15,23 @@
 
 ## English Overview
 
-**Diting AI Skills** is the official Agent Skill / CLI from [DiTing AI](https://diting.cc/?from=github&c=20261216-github-skills&client=skill). It turns Bilibili videos, multi-part collections, short-video / social-platform share links, and local audio/video files (up to 200MB in the CLI) into timestamped transcripts and AI summaries, and searches your private knowledge base — callable from Claude Code, Cursor, OpenClaw, WorkBuddy, Codex, and other shell-capable agents.
+**Video-to-knowledge, not just transcription.** **Diting AI Skills** is the official Agent Skill / CLI from [DiTing AI](https://diting.cc/?from=github&c=20261216-github-skills&client=skill) — a video-to-knowledge layer for developers, researchers, and AI-assistant users. It turns Bilibili videos, multi-part collections, short-video / social-platform share links, and local audio/video files (up to 200MB in the CLI) into timestamped transcripts and AI summaries, and searches your private knowledge base — callable from Claude Code, Cursor, OpenClaw, WorkBuddy, Codex, and other shell-capable agents.
 
-- **Install**: `curl -sSL https://raw.githubusercontent.com/DiTingAI/diting-ai-skills/main/install.sh | bash`
+- **Install**: `npm install -g diting-skills` or `curl -sSL https://raw.githubusercontent.com/DiTingAI/diting-ai-skills/main/install.sh | bash`
 - **Get an API key**: [diting.cc/skills](https://diting.cc/skills?from=github&c=20261216-github-skills&client=skill) (WeChat scan to sign in; 30 free minutes per month, videos under 5 minutes do not consume quota)
 - **Transcribe**: `diting transcribe --url "https://www.bilibili.com/video/BV1f6HheYExS"`
 - **Docs**: [ditingai.github.io/diting-ai-skills](https://ditingai.github.io/diting-ai-skills/) · [SKILL.md](SKILL.md)
 - **Full web workflow** (collection knowledge extraction, self-test, three-sentence notes, flashcards): [diting.cc](https://diting.cc/?from=github&c=20261216-github-skills&client=skill)
+
+### Integration examples: Cursor / Claude Code / Codex
+
+| Agent | Install / connect | Example ask |
+|---|---|---|
+| **Cursor** | `npm install -g diting-skills`, or `DITING_SKILL_CHANNEL=cursor DITING_SKILL_CAMPAIGN=20261216-cursor` + `install.sh` | "Transcribe this Bilibili lecture, wait for it to finish, summarize the core argument in five bullets, and save it as `notes/<slug>.md`." |
+| **Claude Code** | `npx skills add DiTingAI/diting-ai-skills --skill Diting --agent claude-code -y` (Node.js ≥ 22.20), or `DITING_SKILL_CHANNEL=claude-code` + `install.sh` | "Use Diting to process this collection into transcripts and summaries, then search my knowledge base for related notes." |
+| **Codex** | `npm install -g diting-skills`, or `DITING_SKILL_CHANNEL=github` + `install.sh`; add the Diting section to `AGENTS.md` | "Transcribe this collection with `--batch-all`, wait for each task, and write a research note in `docs/research/`." |
+
+Full setup, copy-paste rules for `.cursor/rules/diting.mdc`, `CLAUDE.md`, and `AGENTS.md`, plus video-to-knowledge workflows: **[docs/guides/integrations.md](docs/guides/integrations.md)**.
 
 ---
 

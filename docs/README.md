@@ -7,6 +7,7 @@
 - [首页（HTML）](index.html)
 - [快速开始](guides/quick-start.md)
 - [基础用法与命令参考](guides/basic-usage.md)
+- [Integrations: Cursor / Claude Code / Codex（English）](guides/integrations.md)
 - [API 更新日志](api/API_CHANGELOG.md)
 - [llms.txt（给 AI 阅读）](llms.txt)
 

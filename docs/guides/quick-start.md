@@ -97,3 +97,7 @@ export PATH="$HOME/.diting-skills:$PATH"
 **耗时多久？** 实际耗时取决于视频时长、网络与当前队列；短视频通常几分钟内即可出稿，合集批量会排队，不承诺具体分钟数。
 
 更多命令见 [基础用法](/diting-ai-skills/guides/basic-usage) 与 [完整 README](https://github.com/DiTingAI/diting-ai-skills/blob/main/README.md)。
+
+## Integrations（English）
+
+Cursor / Claude Code / Codex 的英文集成示例与 video-to-knowledge 工作流见 [Integrations guide](/diting-ai-skills/guides/integrations)。

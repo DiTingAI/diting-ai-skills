@@ -111,6 +111,7 @@ diting asset-read --task-id &lt;task_id&gt; --type summary</code></pre>
             <ul>
                 <li><a href="/diting-ai-skills/guides/quick-start">快速开始（详细版）</a></li>
                 <li><a href="/diting-ai-skills/guides/basic-usage">基础用法与命令参考</a></li>
+                <li><a href="/diting-ai-skills/guides/integrations">Integrations: Cursor / Claude Code / Codex（English）</a></li>
                 <li><a href="https://github.com/DiTingAI/diting-ai-skills/blob/main/README.md" target="_blank" rel="noopener">完整 README（安装渠道、参数、FAQ）</a></li>
                 <li><a href="https://diting.cc/api-doc.html" target="_blank" rel="noopener">谛听AI 开放 API 文档</a></li>
             </ul>
@@ -126,11 +127,13 @@ diting asset-read --task-id &lt;task_id&gt; --type summary</code></pre>
             <p>401 / Key 无效：到 <a href="https://diting.cc/skills?from=github&c=20261216-github-skills&client=skill" target="_blank" rel="noopener">diting.cc/skills</a> 重新生成并 <code>export DITING_API_KEY=新Key</code>；402 / 可用时长不足：额度是账号级的，查看套餐；<code>command not found: diting</code>：用 <code>node bin/diting.js ...</code> 或把 <code>~/.diting-skills</code> 加入 PATH。</p>
 
             <h2>English Overview</h2>
-            <p><strong>Diting AI Skills</strong> is the official Agent Skill / CLI from DiTing AI (diting.cc). It converts Bilibili videos, multi-part collections, short-video/social share links, and local audio/video files (up to 200MB via CLI) into timestamped transcripts and AI summaries, and searches your private knowledge base. Works with Claude Code, Cursor, OpenClaw, WorkBuddy, Codex, and other shell-capable agents (Node.js 18+, no npm install required).</p>
-<pre><code>curl -sSL https://raw.githubusercontent.com/DiTingAI/diting-ai-skills/main/install.sh | bash
+            <p><strong>Video-to-knowledge, not just transcription.</strong> <strong>Diting AI Skills</strong> is the official Agent Skill / CLI from DiTing AI (diting.cc) — a video-to-knowledge layer for developers, researchers, and AI-assistant users. It converts Bilibili videos, multi-part collections, short-video/social share links, and local audio/video files (up to 200MB via CLI) into timestamped transcripts and AI summaries, and searches your private knowledge base. Works with Claude Code, Cursor, OpenClaw, WorkBuddy, Codex, and other shell-capable agents (Node.js 18+; the install script uses Node's built-in fetch and needs no dependency installation).</p>
+<pre><code>npm install -g diting-skills
+# or: curl -sSL https://raw.githubusercontent.com/DiTingAI/diting-ai-skills/main/install.sh | bash
 export DITING_API_KEY=your_key
 diting transcribe --url "https://www.bilibili.com/video/BV1f6HheYExS"</code></pre>
             <p>Free tier: 30 minutes per month; videos under 5 minutes do not consume quota. Full workflow (collection knowledge extraction, quizzes, three-sentence notes, flashcards) is available at <a href="https://diting.cc/?from=github&c=20261216-github-skills&client=skill" target="_blank" rel="noopener">diting.cc</a>.</p>
+            <p>Integration guide with copy-paste rules for <a href="/diting-ai-skills/guides/integrations">Cursor, Claude Code, and Codex</a> (English).</p>
 
             <div class="links">
                 <a href="https://github.com/DiTingAI/diting-ai-skills" class="link-btn" target="_blank" rel="noopener">View on GitHub</a>
