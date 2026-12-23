@@ -1,6 +1,6 @@
 # 谛听 AI Skills（Diting Skill）
 
-[![Version](https://img.shields.io/badge/version-1.0.18-green.svg)]()
+[![Version](https://img.shields.io/badge/version-1.0.19-green.svg)]()
 [![License: MIT-0](https://img.shields.io/badge/License-MIT--0-blue.svg)](https://opensource.org/licenses/MIT-0)
 [![Node](https://img.shields.io/badge/Node.js-18%2B-lightgrey.svg)]()
 [![GitHub Stars](https://img.shields.io/github/stars/DiTingAI/diting-ai-skills?style=social)](https://github.com/DiTingAI/diting-ai-skills)
@@ -83,7 +83,7 @@ echo 'export DITING_API_KEY=你的Key' >> ~/.zshrc && source ~/.zshrc
 ```bash
 diting transcribe --url "https://www.bilibili.com/video/BV1f6HheYExS"
 diting config        # 自查：Key 脱敏状态、渠道、base URL
-diting --version     # 1.0.18 (channel=skillhub)
+diting --version     # 1.0.19 (channel=skillhub)
 ```
 
 > **跑不通？九成是这三条**：
@@ -266,9 +266,9 @@ export PATH="$HOME/.diting-skills:$PATH"
 
 ## 九、版本
 
-- **当前版本**：v1.0.18（2026-12-23）
+- **当前版本**：v1.0.19（2026-12-23）
 - **变更历史**：[CHANGELOG.md](CHANGELOG.md)
-- 本版重点（1.0.18）：npm 首发准备与安装自动归因配置（package 元数据、postinstall 写入 npm 渠道、GitHub Actions 发布流水线）；命令行用法、返回字段与 1.0.17 一致，已配置 DITING_API_KEY 的用户无需操作。
+- 本版重点（1.0.19）：npm 发布链路切换到 Trusted Publishing（GitHub Actions OIDC，不再依赖 `NPM_TOKEN`），并修正文档示例参数（`--type transcript --format original`）；命令行用法、返回字段与 1.0.18 一致，已配置 DITING_API_KEY 的用户无需操作。
 
 ## 十、支持
 

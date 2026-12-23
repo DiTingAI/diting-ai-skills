@@ -14,7 +14,7 @@
 | 字段 | 值 |
 |---|---|
 | Slug | `diting-ai`（个人号旧 listing，已封禁停用）；企业号重发需用新 slug（如 `diting-video-to-text`） |
-| 版本号 | `1.0.18` |
+| 版本号 | `1.0.19` |
 | 分类标签 | 一级：知识管理；二级：知识库问答、摘要总结、笔记整理 |
 
 > 版本号必须与 `package.json` / `_meta.json` 一致，否则 `diting --version` 与详情页对不上。
@@ -90,9 +90,25 @@
 
 ---
 
-## 5. 变更说明（当前：1.0.18）
+## 5. 变更说明（当前：1.0.19）
 
-### 1.0.18（本次）
+### 1.0.19（本次）
+
+```
+v1.0.19 更新说明
+
+本次为 npm 发布链路切换到 Trusted Publishing（OIDC）与文档示例参数修正（无 API/功能变更）。
+
+【变更】
+1. npm 发布流水线改用 GitHub Actions OIDC（Trusted Publishing），不再依赖长期 NPM_TOKEN。
+2. 文档示例中的 --type original 修正为 --type transcript --format original。
+3. 清理过时的「未发布到 npm」说明。
+
+【不变】
+命令行参数、返回字段、API 协议、错误码、埋点与 npm 安装自动归因均与 1.0.18 一致。
+```
+
+### 1.0.18（历史存档）
 
 ```
 v1.0.18 更新说明

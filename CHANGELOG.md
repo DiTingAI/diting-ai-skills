@@ -2,6 +2,21 @@
 
 所有项目的显著变更都将记录在此文件中。
 
+## [1.0.19] - 2026-12-23
+
+> 主题：**npm 发布切换到 Trusted Publishing（OIDC）+ 文档示例参数修正（零 API/功能变更）**。
+> 背景：npm 正在限制绕过 2FA 的长期 token；本版用于验证 `.github/workflows/release-npm.yml` 通过 GitHub Actions OIDC 发布，不再依赖 `NPM_TOKEN`。
+
+### 变更
+
+- npm 发布 workflow 移除 `NODE_AUTH_TOKEN` / `secrets.NPM_TOKEN`，改用 npm Trusted Publishing（`id-token: write`，保留 `--provenance --access public`）。
+- 文档示例 `diting asset-read --type original` 修正为 CLI 实际支持的 `--type transcript --format original`（quick-start / basic-usage / docs index / examples README）。
+- `AGENT_INSTALL_GUIDE.md` 移除「npm 包未发布」的过时说明，补充已发布到 npm 的安装方式。
+
+### 不变
+
+命令行参数、返回字段、API 协议、错误码、埋点与 npm 安装自动归因行为均与 1.0.18 一致；已安装用户无需操作。
+
 ## [1.0.18] - 2026-12-23
 
 > 主题：**npm 渠道首发准备 + npm 安装自动归因（零 API/功能变更）**。

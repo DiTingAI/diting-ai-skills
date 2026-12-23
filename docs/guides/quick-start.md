@@ -63,7 +63,7 @@ diting transcribe --url "https://www.bilibili.com/video/BV1f6HheYExS"
 diting transcribe --task-id <task_id> --poll
 
 # 读取原文逐字稿 / AI 纪要
-diting asset-read --task-id <task_id> --type original
+diting asset-read --task-id <task_id> --type transcript --format original
 diting asset-read --task-id <task_id> --type summary
 ```
 

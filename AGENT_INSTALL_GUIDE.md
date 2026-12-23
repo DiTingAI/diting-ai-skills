@@ -49,7 +49,7 @@ node bin/diting.js --help
 ## 五、不要做的事
 
 - ❌ 不要下载 `cdn.diting.cc/assets/diting-skills-*.zip`：按版本命名的 zip 已停更，会出现「文档有、文件无」
-- ❌ 不要用 `npm install -g diting-skills`：该包未发布到 npm
+- ❌ 不要用未在 README 列出的第三方安装命令：可用方式为 `npm install -g diting-skills`、`install.sh`、SkillHub（npm 安装会自动写入 `npm` 渠道配置）
 - ❌ 不要自己拼 `from` / `c` 参数：渠道值必须来自白名单
 - ❌ 不要向用户承诺转写耗时（取决于视频时长、网络与队列）
 
@@ -57,7 +57,7 @@ node bin/diting.js --help
 
 ```bash
 node -v                                   # 是否 ≥ 18
-diting --version                          # 是否 1.0.18
+diting --version                          # 是否 1.0.19
 diting config                             # Key / 渠道 / visitor_id
 curl -s -o /dev/null -w '%{http_code}\n' https://api.diting.cc/api/v1/videos  # 401 = 网络与路由正常
 ```

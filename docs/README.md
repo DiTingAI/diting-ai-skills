@@ -19,4 +19,4 @@
 - **开放 API 文档**：<https://diting.cc/api-doc.html>
 - **问题反馈**：<https://github.com/DiTingAI/diting-ai-skills/issues>
 
-**Last Updated**: 2026-12-23 · **Version**: 1.0.18
+**Last Updated**: 2026-12-23 · **Version**: 1.0.19

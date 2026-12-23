@@ -136,7 +136,7 @@ echo "Waiting for transcription to complete..."
 sleep 30
 
 # Get all outputs
-diting asset-read --task-id "$TASK_ID" --type original > "$OUTPUT_DIR/original.txt"
+diting asset-read --task-id "$TASK_ID" --type transcript --format original > "$OUTPUT_DIR/original.txt"
 diting asset-read --task-id "$TASK_ID" --type summary > "$OUTPUT_DIR/summary.txt"
 diting asset-read --task-id "$TASK_ID" --type mindmap > "$OUTPUT_DIR/mindmap.json"
 

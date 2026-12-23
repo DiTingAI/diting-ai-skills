@@ -47,7 +47,7 @@ diting transcribe --file "/path/to/meeting.mp4"
 diting transcribe --task-id <task_id> --poll
 
 # 读取原文逐字稿 / AI 纪要
-diting asset-read --task-id <task_id> --type original
+diting asset-read --task-id <task_id> --type transcript --format original
 diting asset-read --task-id <task_id> --type summary
 
 # 读取大纲 / 思维导图 / 问答 / 润色
